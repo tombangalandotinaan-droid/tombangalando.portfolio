@@ -1,0 +1,371 @@
+/* ============================================================================
+   HOME · hero, spotlight deck, stack, closing CTA
+   Reads only from tokens.css.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   HERO
+   --------------------------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  gap: var(--sp-10);
+  align-items: center;
+  padding-top: var(--sp-12);
+  padding-bottom: var(--sp-12);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: var(--sp-12);
+    padding-top: var(--sp-16);
+    padding-bottom: var(--sp-20);
+  }
+}
+
+.hero__text {
+  max-width: 34rem;
+}
+
+.hero__eyebrow {
+  margin-bottom: var(--sp-5);
+}
+
+.hero__title {
+  margin-bottom: var(--sp-5);
+}
+
+.hero__title em {
+  font-style: normal;
+  color: rgb(var(--accent));
+}
+
+.hero__lede {
+  max-width: 32rem;
+  font-size: var(--text-16);
+}
+
+@media (min-width: 768px) {
+  .hero__lede {
+    font-size: var(--text-17);
+  }
+}
+
+.hero__lede .ds-tag {
+  margin-inline: 0.15em;
+  vertical-align: 0.06em;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5) var(--sp-6);
+  margin-top: var(--sp-10);
+  padding-top: var(--sp-6);
+  border-top: 1px solid rgb(var(--border));
+}
+
+@media (min-width: 560px) {
+  .hero__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---- hero figure: the portrait sits on a dot field ---- */
+
+.hero__figure {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 24rem;
+}
+
+.hero__frame {
+  position: absolute;
+  inset: -8% -10% 6% -10%;
+  border-radius: var(--r-3xl);
+  background-color: rgb(var(--accent-soft));
+  border: 1px solid rgb(var(--accent) / 0.22);
+}
+
+.hero__dots {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.5;
+}
+
+.hero__photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-2xl);
+  border: 1px solid rgb(var(--border-strong));
+  box-shadow: var(--shadow-lift);
+  filter: saturate(1.02) contrast(1.02);
+}
+
+html.dark .hero__photo,
+.theme-dark .hero__photo {
+  filter: saturate(0.94) contrast(1.06) brightness(0.95);
+}
+
+/* A small hand-written note pinned to the portrait */
+.hero__note {
+  position: absolute;
+  right: -0.5rem;
+  bottom: 1.25rem;
+  z-index: 2;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--r-full);
+  background-color: rgb(var(--surface));
+  border: 1px solid rgb(var(--border));
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-hand);
+  font-size: var(--text-20);
+  line-height: 1.2;
+  color: rgb(var(--accent));
+  transform: rotate(-3deg);
+}
+
+@media (min-width: 1024px) {
+  .hero__note {
+    right: -1.75rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   SPOTLIGHT — a fanned deck of three cards
+   --------------------------------------------------------------------------- */
+
+.spotlight {
+  padding-top: var(--sp-8);
+}
+
+.ds-deck {
+  display: grid;
+  gap: var(--sp-4);
+  perspective: 1400px;
+}
+
+@media (min-width: 900px) {
+  .ds-deck {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-5);
+  }
+}
+
+.ds-deck__card {
+  --rot: 0deg;
+  --ty: 0rem;
+  --sc: 1;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--r-xl);
+  background-color: rgb(var(--surface));
+  box-shadow: var(--shadow-card);
+  transform-style: preserve-3d;
+  transform: rotate(var(--rot)) translateY(var(--ty)) scale(var(--sc))
+    rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:
+    transform 0.55s var(--ease-spring),
+    box-shadow 0.35s var(--ease-out),
+    border-color var(--dur-base) ease;
+  will-change: transform;
+}
+
+.ds-deck__card.is-tilting {
+  transition:
+    transform 0.12s linear,
+    box-shadow 0.35s var(--ease-out),
+    border-color var(--dur-base) ease;
+}
+
+.ds-deck__card:hover {
+  border-color: rgb(var(--border-hover));
+  box-shadow: var(--shadow-lift);
+}
+
+/* Fanned posture on wide screens — the deck reads as a hand of cards */
+@media (min-width: 900px) {
+  .ds-deck__card.is-left {
+    --rot: -2.2deg;
+    --ty: 0.75rem;
+  }
+
+  .ds-deck__card.is-center {
+    --ty: -0.5rem;
+    border-color: rgb(var(--border-strong));
+  }
+
+  .ds-deck__card.is-right {
+    --rot: 2.2deg;
+    --ty: 0.75rem;
+  }
+
+  .ds-deck__card.is-left:hover,
+  .ds-deck__card.is-right:hover {
+    --rot: 0deg;
+    --ty: -0.25rem;
+  }
+
+  .ds-deck__card.is-center:hover {
+    --ty: -1rem;
+  }
+}
+
+/* The centred card carries one accent rule so the eye has an entry point */
+.ds-deck__card.is-center::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 4rem;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: var(--r-full);
+  background-color: rgb(var(--accent));
+  opacity: 0.85;
+}
+
+/* Touch: tap to fan the deck so every card is reachable */
+.ds-deck.is-flipped .ds-deck__card.is-left {
+  --rot: -8deg;
+  --ty: 1.5rem;
+  --sc: 0.96;
+  opacity: 0.6;
+}
+
+.ds-deck.is-flipped .ds-deck__card.is-center {
+  --rot: 0deg;
+  --ty: -1rem;
+  --sc: 1.02;
+}
+
+.ds-deck.is-flipped .ds-deck__card.is-right {
+  --rot: 8deg;
+  --ty: 1.5rem;
+  --sc: 0.96;
+  opacity: 0.6;
+}
+
+.ds-deck__link {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-6);
+}
+
+.ds-deck__title {
+  font-size: var(--text-18);
+  letter-spacing: var(--tracking-tight);
+}
+
+.ds-deck__card .ds-badge {
+  align-self: flex-start;
+}
+
+.ds-deck__card .ds-card__body {
+  flex: 1;
+  margin-top: 0;
+  font-size: var(--text-14);
+}
+
+.ds-deck__card .ds-card__foot {
+  padding-top: var(--sp-2);
+}
+
+/* Bookshelf-style accent block behind the deck label */
+.deck-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-10);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: rgb(var(--text-faint));
+}
+
+@media (min-width: 900px) {
+  .deck-hint {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   STACK
+   --------------------------------------------------------------------------- */
+
+.stack-section__note {
+  max-width: var(--reading-max);
+  margin-top: var(--sp-6);
+  font-size: var(--text-14);
+}
+
+/* ---------------------------------------------------------------------------
+   CTA
+   --------------------------------------------------------------------------- */
+
+.cta__inner {
+  display: grid;
+  gap: var(--sp-8);
+  padding: var(--sp-8) var(--sp-6);
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--r-2xl);
+  background-color: rgb(var(--surface));
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 768px) {
+  .cta__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--sp-10);
+    padding: var(--sp-10);
+  }
+}
+
+html.dark .cta__inner,
+.theme-dark .cta__inner {
+  background-image: radial-gradient(
+    30rem 18rem at 100% 0%,
+    rgb(var(--accent) / 0.14),
+    transparent 70%
+  );
+}
+
+.cta__title {
+  margin-top: var(--sp-2);
+}
+
+.cta__body {
+  max-width: 34rem;
+  margin-top: var(--sp-3);
+  font-size: var(--text-14);
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+@media (min-width: 768px) {
+  .cta__actions {
+    justify-content: flex-end;
+  }
+}

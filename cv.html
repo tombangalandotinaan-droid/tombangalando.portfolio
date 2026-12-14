@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Curriculum vitae of Tom T. Bangalando, Information Technology student and aspiring developer." />
+  <title>Curriculum Vitae | Tom T. Bangalando</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #596579;
+      --accent: #087e8b;
+      --line: #dce3e8;
+      --paper: #fff;
+      --wash: #f3f7f8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 16px; background: #e9eef1; color: var(--ink); font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.45; }
+    .cv { position: relative; width: min(100%, 820px); min-height: 1060px; margin: 0 auto; padding: 38px 46px 34px; background: var(--paper); box-shadow: 0 12px 40px #1720331a; }
+    .print-button { position: absolute; top: 20px; right: 24px; padding: 8px 12px; border: 0; border-radius: 4px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
+    .masthead { padding: 4px 0 19px; border-bottom: 3px solid var(--accent); }
+    .eyebrow { margin: 0 0 5px; color: var(--accent); font-size: 8pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: 29pt; line-height: 1.1; letter-spacing: -.035em; }
+    .role { margin: 6px 0 12px; color: var(--muted); font-size: 12pt; }
+    .contact { display: flex; flex-wrap: wrap; gap: 5px 17px; color: var(--muted); font-size: 9pt; }
+    .contact a { color: inherit; text-decoration: none; }
+    .columns { display: grid; grid-template-columns: 1fr 1.65fr; gap: 30px; padding-top: 19px; }
+    section { margin: 0 0 17px; break-inside: avoid; }
+    h2 { margin: 0 0 9px; padding-bottom: 5px; border-bottom: 1px solid var(--line); color: var(--accent); font-size: 10pt; letter-spacing: .12em; text-transform: uppercase; }
+    p { margin: 0 0 7px; }
+    .muted { color: var(--muted); }
+    .entry { margin: 0 0 12px; }
+    .entry-heading { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .entry h3 { margin: 0; font-size: 10pt; }
+    .date { flex: 0 0 auto; color: var(--accent); font-size: 8.5pt; font-weight: 700; }
+    .school, .detail { margin-top: 2px; color: var(--muted); font-size: 9pt; }
+    ul { margin: 5px 0 0; padding-left: 16px; }
+    li { margin: 0 0 3px; }
+    .skill-group { margin-bottom: 9px; }
+    .skill-group strong { display: block; margin-bottom: 2px; font-size: 9pt; }
+    .skill-group p { color: var(--muted); font-size: 9pt; }
+    .project + .project { margin-top: 11px; }
+    .project h3 { margin: 0; font-size: 10pt; }
+    .project p { margin-top: 3px; color: var(--muted); font-size: 9pt; }
+    .cert { margin: 0 0 9px; font-size: 9pt; }
+    .cert strong { display: block; }
+    @media (max-width: 620px) {
+      body { padding: 0; background: var(--paper); }
+      .cv { min-height: 0; padding: 26px 22px; box-shadow: none; }
+      .columns { grid-template-columns: 1fr; gap: 0; }
+      .print-button { top: 15px; right: 15px; }
+      h1 { padding-right: 78px; font-size: 24pt; }
+    }
+    @page { size: A4; margin: 10mm; }
+    @media print {
+      body { padding: 0; background: #fff; font-size: 9pt; }
+      .cv { width: auto; min-height: 0; margin: 0; padding: 8mm 9mm; box-shadow: none; }
+      .print-button { display: none; }
+      .columns { grid-template-columns: 1fr 1.65fr; gap: 7mm; padding-top: 5mm; }
+      section { margin-bottom: 3.2mm; }
+      .entry { margin-bottom: 2.5mm; }
+      .project + .project { margin-top: 2mm; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <main class="cv">
+    <button class="print-button" type="button" onclick="window.print()">Print / Save as PDF</button>
+    <header class="masthead">
+      <p class="eyebrow">Curriculum Vitae</p>
+      <h1>Tom T. Bangalando</h1>
+      <p class="role">Information Technology Student · Aspiring Developer · UI/UX Designer</p>
+      <div class="contact" aria-label="Contact information">
+        <a href="mailto:tom.bangalando@foundationu.com">tom.bangalando@foundationu.com</a>
+        <span>Dumaguete City, Philippines</span>
+        <a href="https://www.linkedin.com/in/tom-bangalando-89098b362/">LinkedIn</a>
+        <a href="https://tombangalandotinaan-droid.github.io/">Portfolio</a>
+      </div>
+    </header>
+
+    <div class="columns">
+      <aside>
+        <section aria-labelledby="profile-title">
+          <h2 id="profile-title">Profile</h2>
+          <p>Fourth-year BS Information Technology student at Foundation University with experience building web application features and designing user interfaces. Interested in contributing to a development team through an OJT opportunity in Dumaguete City.</p>
+        </section>
+
+        <section aria-labelledby="education-title">
+          <h2 id="education-title">Education</h2>
+          <div class="entry">
+            <div class="entry-heading"><h3>Secondary Education</h3><span class="date">2017–2023</span></div>
+            <p class="school">San Pedro Academy-Recoletos</p>
+          </div>
+          <div class="entry">
+            <div class="entry-heading"><h3>BS Information Technology</h3></div>
+            <p class="school">Foundation University · Dumaguete City</p>
+            <p class="detail">Currently in fourth year</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <div class="skill-group"><strong>Frontend</strong><p>HTML, CSS, JavaScript, jQuery, AJAX</p></div>
+          <div class="skill-group"><strong>Backend</strong><p>PHP, CodeIgniter 4, Python, C#, Java</p></div>
+          <div class="skill-group"><strong>Databases &amp; APIs</strong><p>SQL, MySQL/MySQLi, REST APIs, Google OAuth, PayPal Sandbox</p></div>
+          <div class="skill-group"><strong>Tools &amp; Design</strong><p>Git/GitHub, VS Code, XAMPP, Unity, Figma, Blender</p></div>
+        </section>
+
+        <section aria-labelledby="certifications-title">
+          <h2 id="certifications-title">Certifications</h2>
+          <p class="cert"><strong>Hardware and Upgrade Support (IT322B)</strong>Certificate of Completion · Cisco Networking Academy · 2026</p>
+          <p class="cert"><strong>SQL (Basic)</strong>HackerRank · 2026</p>
+          <p class="cert"><strong>CSS (Basic)</strong>HackerRank · 2026</p>
+        </section>
+      </aside>
+
+      <div>
+        <section aria-labelledby="projects-title">
+          <h2 id="projects-title">Selected Projects</h2>
+          <article class="project">
+            <h3>SYNAPSE</h3>
+            <p>Contributed backend modules using CodeIgniter 4, PHP, and MySQL. Work included REST APIs, authentication, database design, role-based access control, audit logs, and sensitive record protection. Collaborated with DEV CORE using Git and GitHub.</p>
+          </article>
+          <article class="project">
+            <h3>ONE PIECE Ramen &amp; Fried Chicken</h3>
+            <p>Created a responsive restaurant website with an interactive menu and cart, live opening hours, and a table reservation interface using HTML, CSS, and JavaScript.</p>
+          </article>
+          <article class="project">
+            <h3>Lee Plaza Enhanced Design System</h3>
+            <p>Designed a modern digital storefront concept for Lee Plaza Dumaguete, including high-fidelity Figma prototypes, reusable interface components, and structured navigation flows.</p>
+          </article>
+        </section>
+
+        <section aria-labelledby="focus-title">
+          <h2 id="focus-title">Areas of Interest</h2>
+          <p>Web application development, backend systems, interface design, and user experience.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

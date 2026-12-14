@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design System — Tom T. Bangalando</title>
+    <meta
+      name="description"
+      content="The living design system behind Tom T. Bangalando's portfolio: warm paper and deep space themes, a single accent, hairline structure and a small set of honest components."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      html { background-color: #f8f6f0; }
+      html.dark { background-color: #101519; }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var pref = "system";
+        try {
+          var v = localStorage.getItem("theme");
+          if (v === "dark" || v === "light" || v === "system") pref = v;
+        } catch (e) {}
+        var mq = window.matchMedia
+          ? window.matchMedia("(prefers-color-scheme: dark)")
+          : null;
+        var dark =
+          pref === "dark" || (pref === "system" && !!mq && mq.matches);
+        root.classList.toggle("dark", dark);
+        root.setAttribute("data-theme", pref);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="CSS/tokens.css" />
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/components.css" />
+    <link rel="stylesheet" href="CSS/home.css" />
+    <link rel="stylesheet" href="CSS/design-system.css" />
+    <script src="JS/theme.js" defer></script>
+  </head>
+
+  <body>
+    <div class="ds-wash" aria-hidden="true"></div>
+    <div class="ds-backdrop" aria-hidden="true">
+      <div class="halftone halftone-wide mask-tr ds-backdrop__tr"></div>
+      <div class="halftone mask-bl ds-backdrop__bl"></div>
+    </div>
+
+    <!-- ─────────────── Sidebar (desktop) ─────────────── -->
+    <nav class="ds-sidebar" aria-label="Primary">
+      <a href="index.html" class="ds-brand">Tom Bangalando</a>
+
+      <div class="ds-nav">
+        <div class="ds-nav__group">
+          <a href="index.html" class="ds-nav__link">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 11l8-6.5 8 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 10v9h12v-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 19v-5h4v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Home
+          </a>
+          <a href="about.html" class="ds-nav__link">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M5.5 19c0-3.2 2.9-5.6 6.5-5.6s6.5 2.4 6.5 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            About
+          </a>
+          <a href="blog.html" class="ds-nav__link">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            Blog
+          </a>
+          <a href="contact.html" class="ds-nav__link">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Contact
+          </a>
+        </div>
+
+        <div class="ds-nav__group">
+        </div>
+      </div>
+
+      <div class="ds-sidebar__footer">
+        <div class="ds-theme-switch" role="group" aria-label="Theme">
+          <button type="button" class="ds-theme-opt" data-theme-opt="system" onclick="setTheme('system', event)" title="System" aria-label="System theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="ds-theme-opt" data-theme-opt="light" onclick="setTheme('light', event)" title="Light" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="ds-theme-opt" data-theme-opt="dark" onclick="setTheme('dark', event)" title="Dark" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 13.6A8 8 0 1 1 10.4 4a6.2 6.2 0 0 0 9.6 9.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="ds-nav__meta">
+          <p>For work &amp; everything else, reach me at</p>
+          <a href="mailto:tomtinaan@gmail.com" data-copy="tomtinaan@gmail.com" title="Copy email address">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-copy-label>tomtinaan@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ─────────────── Mobile bar ─────────────── -->
+    <header class="ds-mobile-bar">
+      <a href="index.html" class="ds-brand">Tom Bangalando</a>
+      <button type="button" class="ds-icon-button" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ─────────────── Mobile menu ─────────────── -->
+    <div id="mobileNav" class="ds-mobile-nav">
+      <div class="ds-mobile-nav__head">
+        <a href="index.html" class="ds-brand">Tom Bangalando</a>
+        <button type="button" class="ds-icon-button" data-menu-toggle aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ds-mobile-nav__body">
+        <div class="ds-mobile-nav__group">
+          <a href="index.html" class="ds-mobile-nav__link">Home</a>
+          <a href="about.html" class="ds-mobile-nav__link">About</a>
+          <a href="blog.html" class="ds-mobile-nav__link">Blog</a>
+          <a href="contact.html" class="ds-mobile-nav__link">Contact</a>
+        </div>
+        <div class="ds-mobile-nav__group">
+        </div>
+      </div>
+
+      <div class="ds-mobile-nav__foot">
+        <div class="ds-theme-switch" role="group" aria-label="Theme">
+          <button type="button" class="ds-theme-opt" data-theme-opt="system" onclick="setTheme('system', event)" title="System" aria-label="System theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="ds-theme-opt" data-theme-opt="light" onclick="setTheme('light', event)" title="Light" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="ds-theme-opt" data-theme-opt="dark" onclick="setTheme('dark', event)" title="Dark" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 13.6A8 8 0 1 1 10.4 4a6.2 6.2 0 0 0 9.6 9.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="ds-nav__meta">
+          <p>For work &amp; everything else, reach me at</p>
+          <a href="mailto:tomtinaan@gmail.com" data-copy="tomtinaan@gmail.com">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-copy-label>tomtinaan@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────── Page ─────────────── -->
+    <main class="ds-main">
+      <div class="ds-page">
+        <div class="ds-page__body">
+          <!-- ============ HEAD ============ -->
+          <section class="ds-container ds-page-head">
+            <p class="ds-eyebrow ds-page-head__eyebrow">
+              <span class="ds-pulse" aria-hidden="true"></span>
+              Living style guide
+            </p>
+
+            <h1 class="ds-page-head__title">
+              Design system<br />
+              <span class="ds-accent">v1.0</span>
+            </h1>
+
+            <p class="ds-page-head__lede">
+              One ink, one paper, one accent. Warm and quiet in daylight, deep and
+              warm again at night. Every page in this portfolio is built from the
+              tokens and components documented below.
+            </p>
+
+            <div class="ds-page-head__meta">
+              <span>Warm paper · gold</span>
+              <span>Deep space · ember</span>
+              <span>Inter · JetBrains Mono · Caveat</span>
+              <span>4px spacing base</span>
+            </div>
+
+            <nav class="ds-ds-nav" aria-label="Design system sections">
+              <a href="#principles">Principles</a>
+              <a href="#colour">Colour</a>
+              <a href="#type">Typography</a>
+              <a href="#space">Space</a>
+              <a href="#elevation">Elevation</a>
+              <a href="#themes">Themes</a>
+              <a href="#components">Components</a>
+              <a href="#patterns">Patterns</a>
+              <a href="#tokens">Tokens</a>
+              <a href="#rules">Rules</a>
+            </nav>
+          </section>
+
+          <div class="ds-container ds-doc">
+            <!-- ============ PRINCIPLES ============ -->
+            <section class="ds-doc__section" id="principles" data-reveal>
+              <h2 class="ds-doc__title">Principles <span>01</span></h2>
+              <p class="ds-doc__intro">
+                Four decisions explain almost every rule in this system. When a new
+                screen is ambiguous, resolve it here first.
+              </p>
+
+              <div class="ds-matrix">
+                <div class="ds-card ds-card--pad">
+                  <span class="ds-badge ds-badge--accent">01 · Structure over decoration</span>
+                  <h3 class="ds-card__title" style="margin-top: var(--sp-3)">Hairlines and space do the work</h3>
+                  <p class="ds-card__body">
+                    Depth comes from a 1px border and a shadow with a wide radius and
+                    low alpha. Panels never stack four shadows deep.
+                  </p>
+                </div>
+
+                <div class="ds-card ds-card--pad">
+                  <span class="ds-badge">02 · One accent</span>
+                  <h3 class="ds-card__title" style="margin-top: var(--sp-3)">Gold by day, ember by night</h3>
+                  <p class="ds-card__body">
+                    The accent marks the active state, the primary action, or the one
+                    thing to notice. Two accents on a screen is a bug.
+                  </p>
+                </div>
+
+                <div class="ds-card ds-card--pad">
+                  <span class="ds-badge">03 · Paper feels like paper</span>
+                  <h3 class="ds-card__title" style="margin-top: var(--sp-3)">Warm neutrals, never pure grey</h3>
+                  <p class="ds-card__body">
+                    Light surfaces carry a trace of cream; dark surfaces carry a trace
+                    of blue. Nothing is #fff on #000.
+                  </p>
+                </div>
+
+                <div class="ds-card ds-card--pad">
+                  <span class="ds-badge">04 · Typography carries tone</span>
+                  <h3 class="ds-card__title" style="margin-top: var(--sp-3)">Sans for reading, mono for labels</h3>
+                  <p class="ds-card__body">
+                    Inter sets the prose. JetBrains Mono sets eyebrows, metadata and
+                    numbers. Caveat appears once per page, at most.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ COLOUR ============ -->
+            <section class="ds-doc__section" id="colour" data-reveal>
+              <h2 class="ds-doc__title">Colour <span>02</span></h2>
+              <p class="ds-doc__intro">
+                Colour is stored as space-separated RGB triples, so any token can be
+                composited with alpha: <code class="ds-mono">rgb(var(--ink) / 0.42)</code>.
+                The chips below render live — switch the theme and watch them move.
+              </p>
+
+              <div class="ds-specimen ds-specimen--sunken">
+                <p class="ds-label" style="margin-bottom: var(--sp-4)">Semantic surfaces</p>
+                <div class="ds-swatch-grid">
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--bg))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--bg</p>
+                      <p class="ds-swatch__value">page</p>
+                    </div>
+                  </div>
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--surface))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--surface</p>
+                      <p class="ds-swatch__value">cards</p>
+                    </div>
+                  </div>
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--surface-raised))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--surface-raised</p>
+                      <p class="ds-swatch__value">lifts</p>
+                    </div>
+                  </div>
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--surface-sunken))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--surface-sunken</p>
+                      <p class="ds-swatch__value">wells</p>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="ds-label" style="margin: var(--sp-6) 0 var(--sp-4)">Ink &amp; borders</p>
+                <div class="ds-swatch-grid">
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--ink))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--ink</p>
+                      <p class="ds-swatch__value">21 25 31 / 240 241 242</p>
+                    </div>
+                  </div>
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--text-muted))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--text-muted</p>
+                      <p class="ds-swatch__value">body copy</p>
+                    </div>
+                  </div>
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--text-faint))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--text-faint</p>
+                      <p class="ds-swatch__value">metadata</p>
+                    </div>
+                  </div>
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--border))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--border</p>
+                      <p class="ds-swatch__value">hairline</p>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="ds-label" style="margin: var(--sp-6) 0 var(--sp-4)">Accent &amp; status</p>
+                <div class="ds-swatch-grid">
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--accent))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--accent</p>
+                      <p class="ds-swatch__value">gold → ember</p>
+                    </div>
+                  </div>
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--accent-soft))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--accent-soft</p>
+                      <p class="ds-swatch__value">accent tint</p>
+                    </div>
+                  </div>
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--success))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--success</p>
+                      <p class="ds-swatch__value">available</p>
+                    </div>
+                  </div>
+                  <div class="ds-swatch">
+                    <div class="ds-swatch__chip" style="background-color: rgb(var(--danger))"></div>
+                    <div class="ds-swatch__meta">
+                      <p class="ds-swatch__name">--danger</p>
+                      <p class="ds-swatch__value">error</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ TYPE ============ -->
+            <section class="ds-doc__section" id="type" data-reveal>
+              <h2 class="ds-doc__title">Typography <span>03</span></h2>
+              <p class="ds-doc__intro">
+                Three families, each with one job. Sizes are tokens — never a raw
+                pixel value in a component.
+              </p>
+
+              <div class="ds-specimen">
+                <div class="ds-type-row">
+                  <p class="ds-type-row__meta">Inter · 600</p>
+                  <p class="ds-type-row__sample ds-display">Design with purpose</p>
+                </div>
+                <div class="ds-type-row">
+                  <p class="ds-type-row__meta">Inter · 600</p>
+                  <p class="ds-type-row__sample ds-heading">Build with care</p>
+                </div>
+                <div class="ds-type-row">
+                  <p class="ds-type-row__meta">Inter · 500</p>
+                  <p class="ds-type-row__sample ds-subheading">Section subheading</p>
+                </div>
+                <div class="ds-type-row">
+                  <p class="ds-type-row__meta">Inter · 400</p>
+                  <p class="ds-type-row__sample ds-lede">
+                    A lede paragraph introduces a section in one or two sentences.
+                  </p>
+                </div>
+                <div class="ds-type-row">
+                  <p class="ds-type-row__meta">Inter · 400</p>
+                  <p class="ds-type-row__sample ds-muted" style="white-space: normal">
+                    Body copy runs at 15px with a 1.55 line height. Reading measure is
+                    capped at 46rem so the eye never loses the line.
+                  </p>
+                </div>
+                <div class="ds-type-row">
+                  <p class="ds-type-row__meta">Mono · 500</p>
+                  <p class="ds-type-row__sample ds-eyebrow">Eyebrow · 10px · 0.14em</p>
+                </div>
+                <div class="ds-type-row">
+                  <p class="ds-type-row__meta">Caveat · 600</p>
+                  <p class="ds-type-row__sample ds-hand">margin notes, once per page</p>
+                </div>
+              </div>
+
+              <div class="ds-chips" style="margin-top: var(--sp-4)">
+                <div class="ds-chip-row">
+                  <span class="ds-tag">Inter</span>
+                  <span class="ds-tag">JetBrains Mono</span>
+                  <span class="ds-tag">Caveat</span>
+                  <span class="ds-tag">--text-9 → --text-80</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ SPACE ============ -->
+            <section class="ds-doc__section" id="space" data-reveal>
+              <h2 class="ds-doc__title">Space &amp; radius <span>04</span></h2>
+              <p class="ds-doc__intro">
+                A 4px base scale. Sections breathe at <code class="ds-mono">--sp-16</code>
+                on mobile and <code class="ds-mono">--sp-24</code> on desktop. Radius
+                tops out at 1.75rem; pills are the only full-round shape.
+              </p>
+
+              <div class="ds-specimen">
+                <div class="ds-scale-row"><span style="width: 4.5rem">--sp-2</span><span class="ds-scale-row__bar" style="width: 0.5rem"></span></div>
+                <div class="ds-scale-row"><span style="width: 4.5rem">--sp-4</span><span class="ds-scale-row__bar" style="width: 1rem"></span></div>
+                <div class="ds-scale-row"><span style="width: 4.5rem">--sp-6</span><span class="ds-scale-row__bar" style="width: 1.5rem"></span></div>
+                <div class="ds-scale-row"><span style="width: 4.5rem">--sp-8</span><span class="ds-scale-row__bar" style="width: 2rem"></span></div>
+                <div class="ds-scale-row"><span style="width: 4.5rem">--sp-12</span><span class="ds-scale-row__bar" style="width: 3rem"></span></div>
+                <div class="ds-scale-row"><span style="width: 4.5rem">--sp-16</span><span class="ds-scale-row__bar" style="width: 4rem"></span></div>
+                <div class="ds-scale-row"><span style="width: 4.5rem">--sp-24</span><span class="ds-scale-row__bar" style="width: 6rem"></span></div>
+
+                <div class="ds-radius-grid" style="margin-top: var(--sp-8)">
+                  <div class="ds-radius-tile">
+                    <div class="ds-radius-tile__box" style="border-radius: var(--r-sm)"></div>
+                    <span>sm</span>
+                  </div>
+                  <div class="ds-radius-tile">
+                    <div class="ds-radius-tile__box" style="border-radius: var(--r-md)"></div>
+                    <span>md</span>
+                  </div>
+                  <div class="ds-radius-tile">
+                    <div class="ds-radius-tile__box" style="border-radius: var(--r-lg)"></div>
+                    <span>lg</span>
+                  </div>
+                  <div class="ds-radius-tile">
+                    <div class="ds-radius-tile__box" style="border-radius: var(--r-xl)"></div>
+                    <span>xl</span>
+                  </div>
+                  <div class="ds-radius-tile">
+                    <div class="ds-radius-tile__box" style="border-radius: var(--r-2xl)"></div>
+                    <span>2xl</span>
+                  </div>
+                  <div class="ds-radius-tile">
+                    <div class="ds-radius-tile__box" style="border-radius: var(--r-full)"></div>
+                    <span>full</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ ELEVATION ============ -->
+            <section class="ds-doc__section" id="elevation" data-reveal>
+              <h2 class="ds-doc__title">Elevation &amp; motion <span>05</span></h2>
+              <p class="ds-doc__intro">
+                Four shadows and three easings. Movement is short, confident and
+                always exits faster than it enters. Everything respects
+                <code class="ds-mono">prefers-reduced-motion</code>.
+              </p>
+
+              <div class="ds-specimen ds-specimen--sunken">
+                <div class="ds-elev-grid">
+                  <div class="ds-elev-tile">
+                    <div class="ds-elev-tile__box" style="box-shadow: var(--shadow-xs)"></div>
+                    <span>xs</span>
+                  </div>
+                  <div class="ds-elev-tile">
+                    <div class="ds-elev-tile__box" style="box-shadow: var(--shadow-card)"></div>
+                    <span>card</span>
+                  </div>
+                  <div class="ds-elev-tile">
+                    <div class="ds-elev-tile__box" style="box-shadow: var(--shadow-lift)"></div>
+                    <span>lift</span>
+                  </div>
+                  <div class="ds-elev-tile">
+                    <div class="ds-elev-tile__box" style="box-shadow: var(--shadow-float)"></div>
+                    <span>float</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ds-chip-row" style="margin-top: var(--sp-4)">
+                <span class="ds-chip">--dur-fast · 150ms</span>
+                <span class="ds-chip">--dur-base · 220ms</span>
+                <span class="ds-chip">--dur-slow · 500ms</span>
+                <span class="ds-chip">--ease-out</span>
+                <span class="ds-chip">--ease-spring</span>
+                <span class="ds-chip">--ease-in-out</span>
+              </div>
+            </section>
+
+            <!-- ============ THEMES ============ -->
+            <section class="ds-doc__section" id="themes" data-reveal>
+              <h2 class="ds-doc__title">Themes <span>06</span></h2>
+              <p class="ds-doc__intro">
+                Two coordinated themes, one structure. Components never branch on
+                theme — they read semantic tokens, and the tokens move. The switch
+                in the sidebar wipes between them with the View Transitions API.
+              </p>
+
+              <div class="ds-islands">
+                <div class="ds-island theme-light">
+                  <p class="ds-island__tag">
+                    <span class="ds-pulse" style="background-color: rgb(var(--accent))" aria-hidden="true"></span>
+                    Light · warm paper
+                  </p>
+                  <p class="ds-label" style="margin-bottom: var(--sp-2)">Daylight</p>
+                  <h3 class="ds-heading" style="margin-bottom: var(--sp-3)">
+                    Paper, ink and gold.
+                  </h3>
+                  <p class="ds-muted" style="font-size: var(--text-14); line-height: var(--leading-relaxed)">
+                    Cream page, white cards, antique-gold accent. Borders stay warm
+                    so nothing reads as a cold UI grey.
+                  </p>
+                  <div class="ds-chip-row" style="margin-top: var(--sp-5)">
+                    <span class="ds-chip">#f8f6f0</span>
+                    <span class="ds-chip">#ffffff</span>
+                    <span class="ds-chip">#15191f</span>
+                    <span class="ds-chip">#8c651d</span>
+                  </div>
+                  <div class="ds-row" style="margin-top: var(--sp-5)">
+                    <button type="button" class="ds-btn ds-btn--primary ds-btn--sm">Primary</button>
+                    <button type="button" class="ds-btn ds-btn--ghost ds-btn--sm">Ghost</button>
+                    <button type="button" class="ds-btn ds-btn--accent ds-btn--sm">Accent</button>
+                  </div>
+                </div>
+
+                <div class="ds-island theme-dark">
+                  <p class="ds-island__tag">
+                    <span class="ds-pulse" style="background-color: rgb(var(--accent))" aria-hidden="true"></span>
+                    Dark · deep space
+                  </p>
+                  <p class="ds-label" style="margin-bottom: var(--sp-2)">Nightfall</p>
+                  <h3 class="ds-heading" style="margin-bottom: var(--sp-3)">
+                    Space, light and ember.
+                  </h3>
+                  <p class="ds-muted" style="font-size: var(--text-14); line-height: var(--leading-relaxed)">
+                    Blue-black page, lifted slate cards, warm ember accent. Shadows
+                    deepen instead of lightening, so surfaces still separate.
+                  </p>
+                  <div class="ds-chip-row" style="margin-top: var(--sp-5)">
+                    <span class="ds-chip">#101519</span>
+                    <span class="ds-chip">#171c21</span>
+                    <span class="ds-chip">#f0f1f2</span>
+                    <span class="ds-chip">#ff9a5c</span>
+                  </div>
+                  <div class="ds-row" style="margin-top: var(--sp-5)">
+                    <button type="button" class="ds-btn ds-btn--primary ds-btn--sm">Primary</button>
+                    <button type="button" class="ds-btn ds-btn--ghost ds-btn--sm">Ghost</button>
+                    <button type="button" class="ds-btn ds-btn--accent ds-btn--sm">Accent</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ COMPONENTS ============ -->
+            <section class="ds-doc__section" id="components" data-reveal>
+              <h2 class="ds-doc__title">Components <span>07</span></h2>
+              <p class="ds-doc__intro">
+                Everything below is production markup, not a screenshot. Copy it
+                straight out of this page.
+              </p>
+
+              <div class="ds-matrix">
+                <div class="ds-matrix__cell">
+                  <p class="ds-matrix__label">Buttons</p>
+                  <button type="button" class="ds-btn ds-btn--primary">Primary</button>
+                  <button type="button" class="ds-btn ds-btn--accent">Accent</button>
+                  <button type="button" class="ds-btn ds-btn--ghost">Ghost</button>
+                  <button type="button" class="ds-btn ds-btn--quiet">Quiet</button>
+                  <button type="button" class="ds-btn ds-btn--primary ds-btn--sm">Small</button>
+                </div>
+
+                <div class="ds-matrix__cell">
+                  <p class="ds-matrix__label">Badges</p>
+                  <span class="ds-badge">Default</span>
+                  <span class="ds-badge ds-badge--accent">Accent</span>
+                  <span class="ds-badge ds-badge--success">Success</span>
+                  <span class="ds-badge ds-badge--warning">Warning</span>
+                  <span class="ds-badge ds-badge--danger">Danger</span>
+                  <span class="ds-badge ds-badge--info">Info</span>
+                </div>
+
+                <div class="ds-matrix__cell">
+                  <p class="ds-matrix__label">Tags &amp; chips</p>
+                  <span class="ds-tag">HTML</span>
+                  <span class="ds-tag">CSS</span>
+                  <span class="ds-tag">JavaScript</span>
+                  <a href="#components" class="ds-chip">Interactive chip</a>
+                  <span class="ds-kbd">Ctrl</span>
+                  <span class="ds-kbd">K</span>
+                </div>
+
+                <div class="ds-matrix__cell">
+                  <p class="ds-matrix__label">Eyebrow &amp; label</p>
+                  <div>
+                    <p class="ds-eyebrow"><span class="ds-pulse" aria-hidden="true"></span>Available for work</p>
+                    <p class="ds-label" style="margin-top: var(--sp-2)">Section label</p>
+                  </div>
+                </div>
+
+                <div class="ds-matrix__cell ds-matrix__cell--column">
+                  <p class="ds-matrix__label">Card · interactive</p>
+                  <a href="#components" class="ds-card ds-card--interactive" style="margin-top: var(--sp-2)">
+                    <span class="ds-badge" style="align-self: flex-start">Case study</span>
+                    <h3 class="ds-card__title" style="margin-top: var(--sp-3)">West Auckland Plumber</h3>
+                    <p class="ds-card__body">
+                      A one-page site for a local trade business, built for speed on
+                      a phone and clarity on a desktop.
+                    </p>
+                    <span class="ds-card__foot">View project →</span>
+                  </a>
+                </div>
+
+                <div class="ds-matrix__cell ds-matrix__cell--column">
+                  <p class="ds-matrix__label">Stats</p>
+                  <div class="ds-row" style="gap: var(--sp-6); margin-top: var(--sp-2)">
+                    <div class="ds-stat">
+                      <dt class="ds-stat__label">Years</dt>
+                      <dd class="ds-stat__value">2+</dd>
+                    </div>
+                    <div class="ds-stat">
+                      <dt class="ds-stat__label">Projects</dt>
+                      <dd class="ds-stat__value">12</dd>
+                    </div>
+                    <div class="ds-stat">
+                      <dt class="ds-stat__label">Screens</dt>
+                      <dd class="ds-stat__value">100+</dd>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ds-matrix__cell ds-matrix__cell--column">
+                  <p class="ds-matrix__label">Form fields</p>
+                  <div class="ds-field" style="margin-top: var(--sp-2)">
+                    <label class="ds-field-label" for="ds-demo-name">Name <span>*</span></label>
+                    <input class="ds-input" id="ds-demo-name" type="text" placeholder="Your name" />
+                  </div>
+                  <div class="ds-field">
+                    <label class="ds-field-label" for="ds-demo-invalid">Email <span>*</span></label>
+                    <input class="ds-input is-invalid" id="ds-demo-invalid" type="email" value="not-an-email" aria-invalid="true" />
+                    <p class="ds-field-error is-shown">Please enter a valid email</p>
+                  </div>
+                </div>
+
+                <div class="ds-matrix__cell ds-matrix__cell--column">
+                  <p class="ds-matrix__label">Theme switch</p>
+                  <div class="ds-theme-switch" role="group" aria-label="Theme preview" style="margin-top: var(--sp-2)">
+                    <button type="button" class="ds-theme-opt" data-theme-opt="system" onclick="setTheme('system', event)" title="System" aria-label="System theme">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="ds-theme-opt" data-theme-opt="light" onclick="setTheme('light', event)" title="Light" aria-label="Light theme">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="ds-theme-opt" data-theme-opt="dark" onclick="setTheme('dark', event)" title="Dark" aria-label="Dark theme">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M20 13.6A8 8 0 1 1 10.4 4a6.2 6.2 0 0 0 9.6 9.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <p class="ds-field-hint">
+                    Three states: system, light, dark. Persisted in localStorage.
+                  </p>
+                </div>
+
+                <div class="ds-matrix__cell ds-matrix__cell--column">
+                  <p class="ds-matrix__label">Modal</p>
+                  <button type="button" class="ds-btn ds-btn--ghost ds-btn--sm" data-modal-open style="align-self: flex-start; margin-top: var(--sp-2)">
+                    Open example modal
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ PATTERNS ============ -->
+            <section class="ds-doc__section" id="patterns" data-reveal>
+              <h2 class="ds-doc__title">Patterns <span>08</span></h2>
+              <p class="ds-doc__intro">
+                The page-level shapes that hold the components together: the hero,
+                the fanned deck, and the closing call to action.
+              </p>
+
+              <div class="ds-specimen">
+                <p class="ds-label" style="margin-bottom: var(--sp-4)">Section head</p>
+                <div class="ds-section-head">
+                  <h2 class="ds-section-head__title">Spotlight</h2>
+                  <span class="ds-section-head__rule"></span>
+                  <span class="ds-label">Three things worth reading</span>
+                </div>
+
+                <p class="ds-label" style="margin: var(--sp-6) 0 var(--sp-4)">Fanned deck (hover a card)</p>
+                <div class="ds-deck">
+                  <article class="ds-deck__card is-left">
+                    <a href="#patterns" class="ds-deck__link">
+                      <span class="ds-badge">Background</span>
+                      <h3 class="ds-card__title ds-deck__title">Why I chose BSIT</h3>
+                      <p class="ds-card__body">
+                        A program that covers programming, databases, networking and
+                        systems analysis in one pass.
+                      </p>
+                      <span class="ds-card__foot">About me →</span>
+                    </a>
+                  </article>
+                  <article class="ds-deck__card is-center">
+                    <a href="#patterns" class="ds-deck__link">
+                      <span class="ds-badge ds-badge--accent">Responsive</span>
+                      <h3 class="ds-card__title ds-deck__title">Fit everywhere</h3>
+                      <p class="ds-card__body">
+                        Media queries and flexible layouts keep the experience
+                        consistent from phone to desktop.
+                      </p>
+                      <span class="ds-card__foot">Read the post →</span>
+                    </a>
+                  </article>
+                  <article class="ds-deck__card is-right">
+                    <a href="#patterns" class="ds-deck__link">
+                      <span class="ds-badge">JavaScript</span>
+                      <h3 class="ds-card__title ds-deck__title">Make it tick</h3>
+                      <p class="ds-card__body">
+                        DOM manipulation and event handling bring static content to
+                        life without a reload.
+                      </p>
+                      <span class="ds-card__foot">Read the post →</span>
+                    </a>
+                  </article>
+                </div>
+              </div>
+
+              <div class="ds-specimen">
+                <p class="ds-label" style="margin-bottom: var(--sp-4)">Closing CTA</p>
+                <div class="cta__inner">
+                  <div>
+                    <p class="ds-eyebrow">Get in touch</p>
+                    <h2 class="ds-heading cta__title">Let's build something that works everywhere.</h2>
+                    <p class="ds-muted cta__body">
+                      Questions, collaborations, or just a note — my inbox is open.
+                    </p>
+                  </div>
+                  <div class="cta__actions">
+                    <a href="contact.html" class="ds-btn ds-btn--primary">Send a message</a>
+                    <a href="mailto:tomtinaan@gmail.com" class="ds-btn ds-btn--ghost">tomtinaan@gmail.com</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ============ TOKENS ============ -->
+            <section class="ds-doc__section" id="tokens" data-reveal>
+              <h2 class="ds-doc__title">Token reference <span>09</span></h2>
+              <p class="ds-doc__intro">
+                The contract. Components read these names; theme files redefine
+                them. Nothing outside <code class="ds-mono">tokens.css</code> should
+                contain a raw colour.
+              </p>
+
+              <div class="ds-specimen">
+                <table class="ds-token-table">
+                  <thead>
+                    <tr>
+                      <th>Token</th>
+                      <th>Light</th>
+                      <th>Dark</th>
+                      <th>Use</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>--bg</code></td>
+                      <td><span class="ds-token-chip" style="background-color: #f8f6f0"></span>#f8f6f0</td>
+                      <td><span class="ds-token-chip" style="background-color: #101519"></span>#101519</td>
+                      <td>page surface</td>
+                    </tr>
+                    <tr>
+                      <td><code>--surface</code></td>
+                      <td><span class="ds-token-chip" style="background-color: #ffffff"></span>#ffffff</td>
+                      <td><span class="ds-token-chip" style="background-color: #171c21"></span>#171c21</td>
+                      <td>cards, panels</td>
+                    </tr>
+                    <tr>
+                      <td><code>--ink</code></td>
+                      <td><span class="ds-token-chip" style="background-color: #15191f"></span>#15191f</td>
+                      <td><span class="ds-token-chip" style="background-color: #f0f1f2"></span>#f0f1f2</td>
+                      <td>primary text</td>
+                    </tr>
+                    <tr>
+                      <td><code>--accent</code></td>
+                      <td><span class="ds-token-chip" style="background-color: #8c651d"></span>#8c651d</td>
+                      <td><span class="ds-token-chip" style="background-color: #ff9a5c"></span>#ff9a5c</td>
+                      <td>focus, active, CTA</td>
+                    </tr>
+                    <tr>
+                      <td><code>--border</code></td>
+                      <td><span class="ds-token-chip" style="background-color: #e4e0d8"></span>#e4e0d8</td>
+                      <td><span class="ds-token-chip" style="background-color: #343c44"></span>#343c44</td>
+                      <td>hairlines</td>
+                    </tr>
+                    <tr>
+                      <td><code>--text-muted</code></td>
+                      <td><span class="ds-token-chip" style="background-color: #667085"></span>#667085</td>
+                      <td><span class="ds-token-chip" style="background-color: #a4adb7"></span>#a4adb7</td>
+                      <td>body copy</td>
+                    </tr>
+                    <tr>
+                      <td><code>--success</code></td>
+                      <td><span class="ds-token-chip" style="background-color: #15945d"></span>#15945d</td>
+                      <td><span class="ds-token-chip" style="background-color: #4ade94"></span>#4ade94</td>
+                      <td>live marker</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- ============ RULES ============ -->
+            <section class="ds-doc__section" id="rules" data-reveal>
+              <h2 class="ds-doc__title">Rules <span>10</span></h2>
+              <p class="ds-doc__intro">
+                The short list that keeps the system coherent as pages get added.
+              </p>
+
+              <div class="ds-rules">
+                <div class="ds-rule">
+                  <h4>Do</h4>
+                  <p>
+                    Reach for a token. Every colour, size, space and radius already
+                    exists — if the value you need is not there, add it to
+                    <code class="ds-mono">tokens.css</code> with a name.
+                  </p>
+                </div>
+                <div class="ds-rule">
+                  <h4>Do</h4>
+                  <p>
+                    Keep one accent moment per screen. The primary button or the
+                    active nav dot is usually enough.
+                  </p>
+                </div>
+                <div class="ds-rule ds-rule--dont">
+                  <h4>Don't</h4>
+                  <p>
+                    Hard-code hex values in a component. It will not respond to the
+                    theme switch and it will drift the moment the palette moves.
+                  </p>
+                </div>
+                <div class="ds-rule ds-rule--dont">
+                  <h4>Don't</h4>
+                  <p>
+                    Stack colour on colour for emphasis. Use weight, size and space
+                    first; colour is the last tool, not the first.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ─────────────── Footer ─────────────── -->
+        <footer class="ds-footer">
+          <div class="ds-container ds-footer__inner">
+            <p>© <span data-year>2026</span> Tom T. Bangalando · Design System v1.0</p>
+            <nav class="ds-footer__links" aria-label="Footer">
+              <a href="index.html">Home</a>
+              <a href="about.html">About</a>
+              <a href="blog.html">Blog</a>
+              <a href="contact.html">Contact</a>
+            </nav>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <button class="ds-to-top" data-to-top title="Go to top" aria-label="Go to top">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <!-- Example modal -->
+    <div class="ds-modal" id="dsDemoModal" role="dialog" aria-modal="true" aria-labelledby="dsDemoModalTitle">
+      <div class="ds-modal__panel">
+        <p class="ds-eyebrow">Modal · ds-modal</p>
+        <h3 class="ds-heading" id="dsDemoModalTitle" style="margin-top: var(--sp-2); font-size: var(--text-24)">
+          Example dialog
+        </h3>
+        <p class="ds-muted" style="margin-top: var(--sp-3); font-size: var(--text-14); line-height: var(--leading-relaxed)">
+          The panel sits on a blurred scrim, animates in with the system easing,
+          and closes on Escape, backdrop click or the button below.
+        </p>
+        <div class="ds-row" style="margin-top: var(--sp-6)">
+          <button type="button" class="ds-btn ds-btn--primary ds-btn--sm" data-modal-close>Close</button>
+          <button type="button" class="ds-btn ds-btn--ghost ds-btn--sm" data-modal-close>Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="JS/common.js"></script>
+    <script>
+      (function () {
+        var modal = document.getElementById("dsDemoModal");
+        var open = document.querySelector("[data-modal-open]");
+        if (!modal || !open) return;
+
+        function show(e) {
+          if (e) e.preventDefault();
+          modal.classList.add("is-open");
+          document.documentElement.style.overflow = "hidden";
+        }
+
+        function hide() {
+          modal.classList.remove("is-open");
+          document.documentElement.style.overflow = "";
+        }
+
+        open.addEventListener("click", show);
+        modal.querySelectorAll("[data-modal-close]").forEach(function (btn) {
+          btn.addEventListener("click", hide);
+        });
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) hide();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && modal.classList.contains("is-open")) hide();
+        });
+      })();
+    </script>
+  </body>
+</html>

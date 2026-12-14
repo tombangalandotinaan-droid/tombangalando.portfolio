@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Selected software, web, and design projects by Tom T. Bangalando." />
+  <title>Projects — Tom T. Bangalando</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/tokens.css" />
+  <link rel="stylesheet" href="CSS/components.css" />
+  <link rel="stylesheet" href="CSS/portfolio-redesign.css" />
+  <link rel="stylesheet" href="CSS/projects-page.css" />
+  <link rel="stylesheet" href="CSS/project-details.css" />
+  <script src="JS/theme.js"></script>
+  <script src="JS/cursor.js" defer></script>
+  <script src="JS/project-details.js" defer></script>
+</head>
+<body>
+  <div class="ds-bg-grid" aria-hidden="true"></div>
+  <nav class="ds-sidebar" aria-label="Main Navigation">
+    <a href="index.html" class="ds-brand">TB.</a>
+    <div class="ds-nav">
+      <a href="index.html" class="ds-nav__link">Home</a>
+      <a href="index.html#about" class="ds-nav__link">About</a>
+      <a href="index.html#skills" class="ds-nav__link">Skills</a>
+      <a href="index.html#projects" class="ds-nav__link is-active" aria-current="page">Projects</a>
+      <a href="index.html#contact" class="ds-nav__link">Contact</a>
+    </div>
+    <div class="ds-sidebar__footer"><div class="ds-theme-switch" role="group" aria-label="Theme switcher">
+      <button type="button" class="ds-theme-opt" data-theme-opt="light" onclick="toggleTheme(event)" aria-label="Toggle light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4m0-15.6-1.4 1.4M5.6 18.4l-1.4 1.4"/></svg></button>
+      <button type="button" class="ds-theme-opt" data-theme-opt="dark" onclick="toggleTheme(event)" aria-label="Toggle dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"/></svg></button>
+    </div></div>
+  </nav>
+  <header class="projects-mobile-bar"><a href="index.html" class="ds-brand">TB.</a><button type="button" aria-expanded="false" aria-controls="projects-mobile-nav" onclick="const n=document.getElementById('projects-mobile-nav'); const o=this.getAttribute('aria-expanded')!=='true'; this.setAttribute('aria-expanded',o); n.classList.toggle('is-open',o);">Menu</button></header>
+  <nav class="projects-mobile-nav" id="projects-mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <main class="ds-main"><div class="ds-container">
+<section class="projects-section" id="projects">
+          <div class="ds-eyebrow">Production &amp; Prototypes</div>
+          <h2 class="section-title" style="margin-bottom: 0.5rem;">
+            Featured Projects
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem;">
+            A selection of class projects, client work, and ongoing builds.
+          </p>
+
+          <div class="project-grid">
+            <!-- Project 3: SYNAPSE -->
+            <article class="project-card project-card--ongoing">
+              <div class="project-video-wrap">
+                <video class="project-video" controls playsinline preload="metadata" poster="media/synapse-cover.svg" aria-label="SYNAPSE promo video">
+                  <source src="media/synapse-promo.mp4" type="video/mp4" />
+                  Your browser does not support HTML video.
+                </video>
+              </div>
+              <div class="project-body">
+                <div class="project-card__heading">
+                  <div class="project-card__title-group">
+                    <h3 class="project-title">SYNAPSE</h3>
+                    <div class="project-tag">CodeIgniter 4 Â· MySQL Â· RBAC</div>
+                  </div>
+                  <span class="project-status"><span></span> Ongoing</span>
+                </div>
+                <p class="project-desc">
+                  Built SYNAPSE backend modules using CodeIgniter 4, PHP, and MySQL. Worked on REST APIs, authentication, database design, RBAC, audit logs, and sensitive record protection. Collaborated with DEV CORE using Git/GitHub.
+                </p>
+                <div class="project-tech-stack">
+                  <span class="tech-dot-badge" title="CodeIgniter 4">CI4</span>
+                  <span class="tech-dot-badge" title="PHP">PHP</span>
+                  <span class="tech-dot-badge" title="MySQL">SQL</span>
+                  <span class="tech-dot-badge" title="Role-Based Access Control">RBAC</span>
+                </div>
+              </div>
+            </article>
+            <!-- Project 1: One Piece Ramen & Fried Chicken -->
+            <a
+              href="https://tombangalandotinaan-droid.github.io/One-Piece-Fried-Chicken-Karrage-Website/Desktop1.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-card"
+            >
+              <div class="project-preview">
+                <div class="project-preview-mockup">
+                  <div class="project-logo-circle" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);">
+                    OP
+                  </div>
+                  <div style="font-weight: 700; color: #fff; margin-top: 0.75rem; font-size: 0.95rem;">
+                    ONE PIECE Ramen &amp; Chicken
+                  </div>
+                  <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #fdba74;">
+                    Live Activity Deployment â†—
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-tag">School Activity Â· Web Application</div>
+                <h3 class="project-title">ONE PIECE Ramen &amp; Fried Chicken</h3>
+                <p class="project-desc">
+                  Responsive restaurant website with an interactive digital menu, interactive cart icon, live opening hours, and table booking reservation interface.
+                </p>
+                <div class="project-tech-stack">
+                  <span class="tech-dot-badge" title="HTML">H</span>
+                  <span class="tech-dot-badge" title="CSS">C</span>
+                  <span class="tech-dot-badge" title="JavaScript">J</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Project 2: Lee Plaza Enhance Design -->
+            <a
+              href="https://www.figma.com/proto/df8WWwGaRl0N9TGFjC4Bld/Lee-Plaza---Tom-Bangalando?node-id=54-27&p=f&t=k63sXAp2VG6iHTCC-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=54%3A27"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-card"
+            >
+              <div class="project-preview" style="background: linear-gradient(135deg, #0033aa 0%, #001f66 100%);">
+                <div class="project-preview-mockup" style="background: rgba(0, 51, 170, 0.25);">
+                  <!-- Official Lee Plaza stylized LP monogram logo -->
+                  <div class="project-logo-circle" style="background: #0033cc; border: 2px solid #ffffff; width: 4rem; height: 4rem;">
+                    <span style="font-family: var(--font-sans); font-size: 2rem; font-weight: 900; color: #ffffff; letter-spacing: -2px;">LP</span>
+                  </div>
+                  <div style="font-weight: 700; color: #fff; margin-top: 0.75rem; font-size: 0.95rem;">
+                    Lee Plaza Prototype
+                  </div>
+                  <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #93c5fd;">
+                    Interactive Figma Prototype â†—
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-tag">UI/UX Systems Â· Commercial Redesign</div>
+                <h3 class="project-title">Lee Plaza Enhanced Design System</h3>
+                <p class="project-desc">
+                  Modernized digital storefront and customer navigation system designed for Lee Plaza Dumaguete. Includes high-fidelity prototypes, unified components, and structured interaction flows.
+                </p>
+                <div class="project-tech-stack">
+                  <span class="tech-dot-badge" title="Figma">Fg</span>
+                  <span class="tech-dot-badge" title="UI/UX">UX</span>
+                  <span class="tech-dot-badge" title="Prototype">Pr</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </section>
+    <footer class="ds-footer"><div class="ds-footer__bottom"><span>© 2026 Tom T. Bangalando. All rights reserved.</span></div></footer>
+  </div></main>
+</body>
+</html>

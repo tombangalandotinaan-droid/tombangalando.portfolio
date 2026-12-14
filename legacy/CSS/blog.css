@@ -1,0 +1,84 @@
+/* ============================================================================
+   BLOG · grid of posts
+   Reads only from tokens.css.
+   ========================================================================== */
+
+.blog-grid {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+@media (min-width: 640px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .blog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--r-xl);
+  background-color: rgb(var(--surface));
+  transition:
+    border-color var(--dur-base) ease,
+    box-shadow var(--dur-base) ease,
+    transform var(--dur-base) var(--ease-out);
+}
+
+.blog-card:hover {
+  border-color: rgb(var(--border-strong));
+  box-shadow: var(--shadow-card);
+  transform: translateY(-3px);
+}
+
+.blog-header {
+  padding: var(--sp-6);
+  border-bottom: 1px solid rgb(var(--border));
+}
+
+.blog-header h3 {
+  font-size: var(--text-18);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: rgb(var(--text));
+  margin: 0;
+}
+
+.blog-meta {
+  margin-top: var(--sp-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-9);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: rgb(var(--text-faint));
+}
+
+.blog-content {
+  padding: var(--sp-6);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-content p {
+  margin-bottom: var(--sp-4);
+  line-height: var(--leading-relaxed);
+  color: rgb(var(--text-muted));
+}
+
+.blog-content p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1023px) {
+  .blog-grid {
+    margin-top: var(--sp-10);
+  }
+}

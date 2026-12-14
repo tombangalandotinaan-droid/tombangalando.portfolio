@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-labelledby="title description">
+  <title id="title">SYNAPSE clinic and guidance platform</title>
+  <desc id="description">Promotional cover for the Foundation University SYNAPSE platform.</desc>
+  <defs>
+    <radialGradient id="red" cx="50%" cy="42%" r="78%">
+      <stop offset="0" stop-color="#a20d1b"/>
+      <stop offset="1" stop-color="#35070d"/>
+    </radialGradient>
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <rect width="720" height="405" fill="url(#red)"/>
+  <rect x="3" y="3" width="714" height="399" fill="none" stroke="#e7a9ae" stroke-opacity=".28" stroke-width="2"/>
+  <circle cx="360" cy="177" r="100" fill="#e42136" opacity=".11" filter="url(#soft-glow)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <path d="M349 102c-12-12-30-4-28 10-14 5-14 24-2 30-2 14 15 22 25 12 9 7 22 0 22-12v-30c0-11-10-17-19-10Z"/>
+    <path d="M371 102c12-12 30-4 28 10 14 5 14 24 2 30 2 14-15 22-25 12-9 7-22 0-22-12v-30c0-11 10-17 19-10Z"/>
+    <path d="M360 99v57m-20-39 13 10m27-10-13 10m-28 12 14 4m40-4-14 4"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="324" cy="92" r="4"/><circle cx="344" cy="84" r="3"/><circle cx="376" cy="84" r="3"/><circle cx="396" cy="92" r="4"/>
+    <path d="m360 72 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  </g>
+  <text x="360" y="211" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="800" letter-spacing="1">SYNAPSE</text>
+  <text x="360" y="246" text-anchor="middle" fill="#f4c9cd" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="2.2">CLINIC &amp; GUIDANCE PLATFORM</text>
+  <text x="360" y="273" text-anchor="middle" fill="#efb9bf" font-family="Arial, Helvetica, sans-serif" font-size="13">Foundation University</text>
+  <text x="360" y="345" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="13">Introducing SYNAPSE, the clinic and guidance platform of Foundation University.</text>
+  <circle cx="661" cy="350" r="35" fill="#e51b2b"/>
+  <path d="M655 333v34l27-17-27-17Z" fill="#fff"/>
+</svg>

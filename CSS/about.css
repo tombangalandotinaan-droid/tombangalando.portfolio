@@ -1,0 +1,160 @@
+/* ============================================================================
+   ABOUT · narrative, skills, quote, quick facts
+   Reads only from tokens.css.
+   ========================================================================== */
+
+.about__main {
+  max-width: 44rem;
+}
+
+.about__heading {
+  margin-bottom: var(--sp-6);
+}
+
+.about__main h3 {
+  margin-top: var(--sp-10);
+  font-size: var(--text-20);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: rgb(var(--text));
+}
+
+.about__main p {
+  margin-bottom: var(--sp-4);
+  line-height: var(--leading-relaxed);
+  color: rgb(var(--text-muted));
+}
+
+.about__skills {
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-6);
+  border-top: 1px solid rgb(var(--border));
+}
+
+.about__skills .ds-label {
+  display: block;
+  margin-bottom: var(--sp-3);
+}
+
+.about__quote {
+  position: relative;
+  margin-top: var(--sp-10);
+  padding: var(--sp-6) var(--sp-8);
+  border: 1px solid rgb(var(--border));
+  border-left: 2px solid rgb(var(--accent));
+  border-radius: var(--r-lg);
+  background-color: rgb(var(--surface));
+}
+
+.about__quote p {
+  font-family: var(--font-sans);
+  font-size: var(--text-22);
+  line-height: var(--leading-relaxed);
+  color: rgb(var(--text));
+}
+
+.about__quote .ds-hand {
+  display: block;
+  margin-top: var(--sp-2);
+}
+
+/* ---------------------------------------------------------------------------
+   SIDEBAR — portrait + quick facts
+   --------------------------------------------------------------------------- */
+
+.about__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  margin-top: var(--sp-12);
+}
+
+@media (min-width: 1024px) {
+  .about__side {
+    margin-top: 0;
+  }
+}
+
+.about__portrait {
+  position: relative;
+  margin: 0;
+}
+
+.about__portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-2xl);
+  border: 1px solid rgb(var(--border-strong));
+  box-shadow: var(--shadow-lift);
+}
+
+.about__facts {
+  background-color: rgb(var(--surface));
+}
+
+.about__facts .ds-label {
+  display: block;
+  margin-bottom: var(--sp-4);
+}
+
+.about__list {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.about__list > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid rgb(var(--border));
+}
+
+.about__list > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.about__list dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-9);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  color: rgb(var(--text-faint));
+}
+
+.about__list dd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--text-13);
+  color: rgb(var(--text));
+  text-align: right;
+}
+
+.about__actions {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+@media (min-width: 560px) {
+  .about__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .about__main,
+  .about__side {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+}

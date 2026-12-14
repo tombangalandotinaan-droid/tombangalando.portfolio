@@ -1,0 +1,239 @@
+/* ============================================================================
+   TOM T. BANGALANDO — DESIGN SYSTEM
+   style.css · Base layout and shared page furniture.
+
+   Loaded after tokens.css and before components.css. Anything reusable across
+   pages belongs here; anything that belongs to one page belongs in that
+   page's own stylesheet (home.css, about.css, blog.css, contact.css).
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   PAGE FRAME
+   --------------------------------------------------------------------------- */
+
+.ds-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-page__body {
+  flex: 1 0 auto;
+}
+
+/* A titled opening block used at the top of every inner page */
+.ds-page-head {
+  padding-top: var(--sp-12);
+  padding-bottom: var(--sp-8);
+}
+
+@media (min-width: 768px) {
+  .ds-page-head {
+    padding-top: var(--sp-20);
+    padding-bottom: var(--sp-10);
+  }
+}
+
+.ds-page-head__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+
+.ds-page-head__title {
+  font-size: clamp(2rem, 5.4vw, var(--text-52));
+  font-weight: var(--weight-semibold);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.ds-page-head__lede {
+  max-width: var(--reading-max);
+  margin-top: var(--sp-4);
+  font-size: var(--text-16);
+  line-height: var(--leading-relaxed);
+  color: rgb(var(--text-muted));
+}
+
+.ds-page-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 1px solid rgb(var(--border));
+  font-family: var(--font-mono);
+  font-size: var(--text-10);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: rgb(var(--text-faint));
+}
+
+/* A section title with an optional trailing rule */
+.ds-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-8);
+}
+
+.ds-section-head__title {
+  font-size: var(--text-24);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.ds-section-head__rule {
+  flex: 1;
+  height: 1px;
+  background-color: rgb(var(--border));
+}
+
+@media (max-width: 560px) {
+  .ds-section-head__rule {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   FOOTER
+   --------------------------------------------------------------------------- */
+
+.ds-footer {
+  margin-top: var(--sp-16);
+  padding-block: var(--sp-8);
+  border-top: 1px solid rgb(var(--border));
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  color: rgb(var(--text-faint));
+}
+
+@media (min-width: 768px) {
+  .ds-footer {
+    margin-top: var(--sp-24);
+  }
+}
+
+.ds-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.ds-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+}
+
+.ds-footer__links a {
+  transition: color var(--dur-base) ease;
+}
+
+.ds-footer__links a:hover {
+  color: rgb(var(--accent));
+}
+
+/* ---------------------------------------------------------------------------
+   LAYOUT HELPERS
+   --------------------------------------------------------------------------- */
+
+.ds-grid {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  .ds-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ds-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ds-split {
+  display: grid;
+  gap: var(--sp-10);
+}
+
+@media (min-width: 1024px) {
+  .ds-split--sidebar {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: var(--sp-16);
+  }
+}
+
+.ds-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.ds-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+/* ---------------------------------------------------------------------------
+   DOC PAGE — long-form content on the design system and blog pages
+   --------------------------------------------------------------------------- */
+
+.ds-doc {
+  max-width: var(--content-max);
+}
+
+.ds-doc__section + .ds-doc__section {
+  margin-top: var(--sp-16);
+}
+
+.ds-doc__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+  font-size: var(--text-20);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.ds-doc__title span {
+  font-family: var(--font-mono);
+  font-size: var(--text-10);
+  font-weight: var(--weight-normal);
+  letter-spacing: var(--tracking-widest);
+  color: rgb(var(--text-faint));
+}
+
+.ds-doc__intro {
+  max-width: var(--reading-max);
+  margin-bottom: var(--sp-6);
+  font-size: var(--text-14);
+  line-height: var(--leading-relaxed);
+  color: rgb(var(--text-muted));
+}
+
+/* A bordered specimen panel used by the design system previews */
+.ds-specimen {
+  padding: var(--sp-6);
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--r-xl);
+  background-color: rgb(var(--bg));
+}
+
+.ds-specimen--sunken {
+  background-color: rgb(var(--surface-sunken));
+}
+
+.ds-specimen + .ds-specimen {
+  margin-top: var(--sp-4);
+}

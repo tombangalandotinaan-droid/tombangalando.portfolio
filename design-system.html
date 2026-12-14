@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design System — Tom T. Bangalando</title>
+    <meta
+      name="description"
+      content="Living Design System documentation inspired by modern engineering portfolios like terymannhart.com: design tokens, color ramps, typography, and component specs."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="CSS/tokens.css" />
+    <link rel="stylesheet" href="CSS/components.css" />
+    <script src="JS/theme.js"></script>
+    <script src="JS/cursor.js" defer></script>
+  </head>
+
+  <body>
+    <div class="ds-bg-grid" aria-hidden="true"></div>
+    <div class="ds-bg-stars" aria-hidden="true"></div>
+
+    <!-- ─────────────── Desktop Sidebar ─────────────── -->
+    <nav class="ds-sidebar" aria-label="Main Navigation">
+      <a href="index.html" class="ds-brand">
+        <span>Tom T Bangalando</span>
+      </a>
+
+      <div class="ds-nav">
+        <div class="ds-nav-section-label">Navigation</div>
+        <a href="index.html" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Home
+        </a>
+        <a href="about.html" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          About
+        </a>
+        <a href="index.html#projects" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          Projects
+        </a>
+        <a href="index.html#certifications" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="7"></circle>
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+          </svg>
+          Certifications
+        </a>
+        <a href="contact.html" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Contact
+        </a>
+      </div>
+
+      <div class="ds-sidebar__footer">
+        <div class="ds-theme-switch" role="group" aria-label="Theme Switcher">
+          <button type="button" class="ds-theme-opt" data-theme-opt="light" onclick="setTheme('light', event)" title="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <button type="button" class="ds-theme-opt" data-theme-opt="dark" onclick="setTheme('dark', event)" title="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div style="font-size: 0.75rem; color: var(--text-faint);">
+          <div>Living Documentation</div>
+          <a href="mailto:tom.bangalando@foundationu.com" style="color: var(--primary); text-decoration: none; font-family: var(--font-mono); font-size: 0.7rem;">
+            tom.bangalando@foundationu.com
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ─────────────── Mobile Topbar ─────────────── -->
+    <header class="ds-mobile-bar">
+      <a href="index.html" class="ds-brand" style="margin-bottom: 0;">
+        <span>Tom T Bangalando</span>
+      </a>
+      <button
+        type="button"
+        class="ds-btn ds-btn--ghost"
+        style="padding: 0.4rem 0.75rem; font-size: 0.75rem;"
+        onclick="document.getElementById('mobileNav').classList.toggle('is-open')"
+      >
+        Menu
+      </button>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNav" class="ds-mobile-nav">
+      <div class="ds-mobile-nav__head">
+        <span style="font-weight: 700;">Navigation</span>
+        <button
+          type="button"
+          class="ds-btn ds-btn--ghost"
+          onclick="document.getElementById('mobileNav').classList.remove('is-open')"
+        >
+          ✕
+        </button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 1.1rem;">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#certifications">Certifications</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+
+    <!-- ─────────────── Main Canvas ─────────────── -->
+    <main class="ds-main">
+      <div class="ds-container">
+
+        <!-- Header -->
+        <section style="padding: 2.5rem 0 2rem 0;">
+          <div class="ds-eyebrow">SYSTEM ARCHITECTURE v2.0</div>
+          <h1 class="ds-title">
+            Portfolio Design System
+          </h1>
+          <p class="ds-lede">
+            Inspired by modern engineering portfolio designs (such as <strong>terymannhart.com</strong>). Built around high-contrast monospace metadata, dark-matter cybernetic depth, modular card grids, and responsive components.
+          </p>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <span class="ds-badge ds-badge-blue">Semantic Tokens</span>
+            <span class="ds-badge ds-badge-green">Dark / Light Transition</span>
+            <span class="ds-badge">Fluid Typographic Scale</span>
+            <span class="ds-badge">Modular Grid</span>
+          </div>
+        </section>
+
+        <!-- 1. Color Tokens -->
+        <section style="margin: 3.5rem 0;">
+          <div class="ds-eyebrow">01 / PALETTE &amp; SURFACES</div>
+          <h2 style="font-size: 1.75rem; font-weight: 800; color: var(--ink); margin-bottom: 1.25rem;">
+            Color Architecture
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem;">
+            Both themes read from identical semantic tokens with high-contrast surfaces and neon accent glows in dark mode.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <div class="ds-card" style="padding: 1rem;">
+              <div style="height: 4rem; border-radius: var(--radius-md); background: var(--bg); border: 1px solid var(--border); margin-bottom: 0.75rem;"></div>
+              <div style="font-weight: 700; color: var(--ink);">--bg</div>
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">Base Viewport</div>
+            </div>
+
+            <div class="ds-card" style="padding: 1rem;">
+              <div style="height: 4rem; border-radius: var(--radius-md); background: var(--surface-card); border: 1px solid var(--border); margin-bottom: 0.75rem;"></div>
+              <div style="font-weight: 700; color: var(--ink);">--surface-card</div>
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">Card Container</div>
+            </div>
+
+            <div class="ds-card" style="padding: 1rem;">
+              <div style="height: 4rem; border-radius: var(--radius-md); background: var(--primary); margin-bottom: 0.75rem;"></div>
+              <div style="font-weight: 700; color: var(--ink);">--primary</div>
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">Cyber Cyan / Sky</div>
+            </div>
+
+            <div class="ds-card" style="padding: 1rem;">
+              <div style="height: 4rem; border-radius: var(--radius-md); background: var(--accent); margin-bottom: 0.75rem;"></div>
+              <div style="font-weight: 700; color: var(--ink);">--accent</div>
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">Emerald Status</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Interactive Components Showcase -->
+        <section style="margin: 3.5rem 0;">
+          <div class="ds-eyebrow">02 / UI COMPONENTS</div>
+          <h2 style="font-size: 1.75rem; font-weight: 800; color: var(--ink); margin-bottom: 1.25rem;">
+            Component Sandbox
+          </h2>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+            
+            <!-- Button Specs -->
+            <div class="ds-card">
+              <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem;">Buttons</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <button type="button" class="ds-btn ds-btn--primary">Primary Action</button>
+                <button type="button" class="ds-btn ds-btn--ghost">Ghost Secondary</button>
+              </div>
+            </div>
+
+            <!-- Badges & Tags -->
+            <div class="ds-card">
+              <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem;">Badges &amp; Tags</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+                <span class="ds-badge">Default Tag</span>
+                <span class="ds-badge ds-badge-blue">Primary Blue</span>
+                <span class="ds-badge ds-badge-green">Verified Status</span>
+                <span class="tool-badge-level">Advanced</span>
+              </div>
+            </div>
+
+            <!-- Skill Pill -->
+            <div class="ds-card">
+              <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem;">Skill Chips</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <span class="skill-pill">PHP</span>
+                <span class="skill-pill">CodeIgniter 4</span>
+                <span class="skill-pill">MySQL</span>
+                <span class="skill-pill">Figma</span>
+              </div>
+            </div>
+
+            <!-- Theme Switcher Spec -->
+            <div class="ds-card">
+              <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 1rem;">Animated Theme Switcher</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Circular viewport clip transition with auto system synchronization.
+              </p>
+              <div class="ds-theme-switch" style="width: fit-content;">
+                <button type="button" class="ds-theme-opt" onclick="setTheme('light', event)">Light</button>
+                <button type="button" class="ds-theme-opt" onclick="setTheme('dark', event)">Dark</button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ─────────────── Footer ─────────────── -->
+        <footer class="ds-footer">
+          <div class="ds-footer__bottom">
+            <span>© 2026 Tom T. Bangalando. All rights reserved.</span>
+            <div class="ds-footer__icons" aria-label="Contact links">
+              <a href="https://www.linkedin.com/in/tom-bangalando-89098b362/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 10H5.67v8h2.67v-8ZM7 5.8a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM18.33 13.42c0-2.4-1.28-3.52-2.98-3.52a2.58 2.58 0 0 0-2.33 1.28V10h-2.67v8h2.67v-4.1c0-1.08.2-2.12 1.54-2.12 1.32 0 1.33 1.23 1.33 2.19V18h2.67l-.23-4.58Z"/></svg>
+              </a>
+              <a href="https://www.facebook.com/tom.tina.an.bangalando" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.093 10.125 24v-8.438H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97h-1.513c-1.49 0-1.956.93-1.956 1.884v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.1 24 12.073Z"/></svg>
+              </a>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tom.bangalando%40foundationu.com&amp;authuser=tom.bangalando%40foundationu.com" target="_blank" rel="noopener noreferrer" aria-label="Compose a Gmail message to Tom Bangalando">
+                <svg class="ds-footer__email-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+              </a>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </main>
+  </body>
+</html>

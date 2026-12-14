@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog — Tom T. Bangalando</title>
+    <meta
+      name="description"
+      content="Notes on web development from Tom T. Bangalando — the foundation of HTML/CSS/JS, responsive design, and the JavaScript engine."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Paint the correct surface before the stylesheets arrive -->
+    <style>
+      html { background-color: #f8f6f0; }
+      html.dark { background-color: #101519; }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var pref = "system";
+        try {
+          var v = localStorage.getItem("theme");
+          if (v === "dark" || v === "light" || v === "system") pref = v;
+        } catch (e) {}
+        var mq = window.matchMedia
+          ? window.matchMedia("(prefers-color-scheme: dark)")
+          : null;
+        var dark =
+          pref === "dark" || (pref === "system" && !!mq && mq.matches);
+        root.classList.toggle("dark", dark);
+        root.setAttribute("data-theme", pref);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="CSS/tokens.css" />
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/components.css" />
+    <link rel="stylesheet" href="CSS/blog.css" />
+    <script src="JS/theme.js" defer></script>
+  </head>
+
+  <body>
+    <div class="ds-wash" aria-hidden="true"></div>
+    <div class="ds-backdrop" aria-hidden="true">
+      <div class="halftone halftone-wide mask-tr ds-backdrop__tr"></div>
+      <div class="halftone mask-bl ds-backdrop__bl"></div>
+    </div>
+
+    <!-- ─────────────── Sidebar (desktop) ─────────────── -->
+    <nav class="ds-sidebar" aria-label="Primary">
+      <a href="index.html" class="ds-brand">Tom Bangalando</a>
+
+      <div class="ds-nav">
+        <div class="ds-nav__group">
+          <a href="index.html" class="ds-nav__link">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 11l8-6.5 8 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 10v9h12v-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 19v-5h4v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Home
+          </a>
+          <a href="about.html" class="ds-nav__link">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M5.5 19c0-3.2 2.9-5.6 6.5-5.6s6.5 2.4 6.5 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            About
+          </a>
+          <a href="blog.html" class="ds-nav__link is-active" aria-current="page">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            Blog
+          </a>
+          <a href="contact.html" class="ds-nav__link">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Contact
+          </a>
+        </div>
+
+        <div class="ds-nav__group">
+        </div>
+      </div>
+
+      <div class="ds-sidebar__footer">
+        <div class="ds-theme-switch" role="group" aria-label="Theme">
+          <button type="button" class="ds-theme-opt" data-theme-opt="system" onclick="setTheme('system', event)" title="System" aria-label="System theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="ds-theme-opt" data-theme-opt="light" onclick="setTheme('light', event)" title="Light" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="ds-theme-opt" data-theme-opt="dark" onclick="setTheme('dark', event)" title="Dark" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 13.6A8 8 0 1 1 10.4 4a6.2 6.2 0 0 0 9.6 9.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="ds-nav__meta">
+          <p>For work &amp; everything else, reach me at</p>
+          <a href="mailto:tomtinaan@gmail.com" data-copy="tomtinaan@gmail.com" title="Copy email address">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-copy-label>tomtinaan@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ─────────────── Mobile bar ─────────────── -->
+    <header class="ds-mobile-bar">
+      <a href="index.html" class="ds-brand">Tom Bangalando</a>
+      <button
+        type="button"
+        class="ds-icon-button"
+        data-menu-toggle
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ─────────────── Mobile menu ─────────────── -->
+    <div id="mobileNav" class="ds-mobile-nav">
+      <div class="ds-mobile-nav__head">
+        <a href="index.html" class="ds-brand">Tom Bangalando</a>
+        <button
+          type="button"
+          class="ds-icon-button"
+          data-menu-toggle
+          aria-label="Close menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ds-mobile-nav__body">
+        <div class="ds-mobile-nav__group">
+          <a href="index.html" class="ds-mobile-nav__link">Home</a>
+          <a href="about.html" class="ds-mobile-nav__link">About</a>
+          <a href="blog.html" class="ds-mobile-nav__link is-active" aria-current="page">Blog</a>
+          <a href="contact.html" class="ds-mobile-nav__link">Contact</a>
+        </div>
+        <div class="ds-mobile-nav__group">
+        </div>
+      </div>
+
+      <div class="ds-mobile-nav__foot">
+        <div class="ds-theme-switch" role="group" aria-label="Theme">
+          <button type="button" class="ds-theme-opt" data-theme-opt="system" onclick="setTheme('system', event)" title="System" aria-label="System theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="ds-theme-opt" data-theme-opt="light" onclick="setTheme('light', event)" title="Light" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="ds-theme-opt" data-theme-opt="dark" onclick="setTheme('dark', event)" title="Dark" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 13.6A8 8 0 1 1 10.4 4a6.2 6.2 0 0 0 9.6 9.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="ds-nav__meta">
+          <p>For work &amp; everything else, reach me at</p>
+          <a href="mailto:tomtinaan@gmail.com" data-copy="tomtinaan@gmail.com">
+            <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-copy-label>tomtinaan@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────── Page ─────────────── -->
+    <main class="ds-main">
+      <div class="ds-page">
+        <div class="ds-page__body">
+          <section class="ds-container ds-page-head">
+            <p class="ds-eyebrow ds-page-head__eyebrow">
+              <span class="ds-pulse" aria-hidden="true"></span>
+              Blog
+            </p>
+
+            <h1 class="ds-page-head__title">
+              Notes from<br />
+              <span class="ds-accent">the learning log</span>
+            </h1>
+
+            <p class="ds-page-head__lede">
+              Short posts about what I am building and what I figured out while
+              building it. No tutorials — just the parts I had to work for.
+            </p>
+
+            <div class="ds-page-head__meta">
+              <span>3 posts</span>
+              <span>Web development</span>
+              <span>IT325</span>
+            </div>
+          </section>
+
+          <section class="ds-container ds-section ds-section--tight" data-reveal>
+            <div class="blog-grid">
+              <article class="blog-card">
+                <div class="blog-header">
+                  <h3>The Foundation: HTML / CSS / JS</h3>
+                  <p class="blog-meta">Web development · 3 min read</p>
+                </div>
+                <div class="blog-content">
+                  <p>
+                    Web development taught me that building a website is like
+                    building a structure from the ground up. HTML provides the
+                    necessary content structure, CSS handles all the visual
+                    aesthetics, and JavaScript is the critical tool we use to add
+                    interactivity and dynamic behaviour to the entire page.
+                  </p>
+                  <p>
+                    Together, these three technologies form the essential building
+                    blocks of modern web development.
+                  </p>
+                  <span class="ds-card__foot">Read post →</span>
+                </div>
+              </article>
+
+              <article class="blog-card">
+                <div class="blog-header">
+                  <h3>Making Websites Fit Everywhere</h3>
+                  <p class="blog-meta">Responsive design · 4 min read</p>
+                </div>
+                <div class="blog-content">
+                  <p>
+                    The biggest practical lesson has definitely been responsive
+                    design, as users browse on everything from tiny phones to giant
+                    desktop monitors. Learning to use media queries and flexible
+                    layout techniques ensures that websites look professional and
+                    function perfectly across all screen sizes.
+                  </p>
+                  <p>
+                    This approach eliminates user frustration and delivers a
+                    consistent experience regardless of the device being used.
+                  </p>
+                  <span class="ds-card__foot">Read post →</span>
+                </div>
+              </article>
+
+              <article class="blog-card">
+                <div class="blog-header">
+                  <h3>JavaScript Makes it Tick</h3>
+                  <p class="blog-meta">JavaScript · 3 min read</p>
+                </div>
+                <div class="blog-content">
+                  <p>
+                    JavaScript initially felt the most challenging because it
+                    requires deeper logical thinking, but mastering DOM
+                    manipulation and event handling was incredibly rewarding. It
+                    serves as the engine that brings static content to life.
+                  </p>
+                  <p>
+                    It enables complex features like custom sliders and instant
+                    data updates without page reloads — transforming simple pages
+                    into dynamic, interactive applications.
+                  </p>
+                  <span class="ds-card__foot">Read post →</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ CTA ============ -->
+          <section class="ds-container ds-section cta" data-reveal>
+            <div class="cta__inner">
+              <div>
+                <p class="ds-eyebrow">Get in touch</p>
+                <h2 class="ds-heading cta__title">
+                  Want me to write about something?
+                </h2>
+                <p class="ds-muted cta__body">
+                  If a topic is confusing you, it is probably confusing someone
+                  else too — send it my way.
+                </p>
+              </div>
+              <div class="cta__actions">
+                <a href="contact.html" class="ds-btn ds-btn--primary">
+                  Send a message
+                </a>
+                <a
+                  href="mailto:tomtinaan@gmail.com"
+                  class="ds-btn ds-btn--ghost"
+                  data-copy="tomtinaan@gmail.com"
+                >
+                  <span data-copy-label>tomtinaan@gmail.com</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ─────────────── Footer ─────────────── -->
+        <footer class="ds-footer">
+          <div class="ds-container ds-footer__inner">
+            <p>© <span data-year>2026</span> Tom T. Bangalando · IT325 Web Systems and Technologies</p>
+            <nav class="ds-footer__links" aria-label="Footer">
+              <a href="index.html">Home</a>
+              <a href="about.html">About</a>
+              <a href="blog.html">Blog</a>
+              <a href="contact.html">Contact</a>
+            </nav>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <button class="ds-to-top" data-to-top title="Go to top" aria-label="Go to top">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <script src="JS/common.js"></script>
+  </body>
+</html>

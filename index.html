@@ -1,0 +1,535 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tom T. Bangalando at Software Developer</title>
+    <meta
+      name="description"
+      content="Tom T. Bangalando at Software Developer. BSIT student at Foundation University, Dumaguete City."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Caveat:wght@500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="CSS/tokens.css" />
+    <link rel="stylesheet" href="CSS/components.css" />
+    <link rel="stylesheet" href="CSS/portfolio-redesign.css" />
+    <link rel="stylesheet" href="CSS/home-about.css" />
+    <link rel="stylesheet" href="CSS/skills-page.css" />
+    <link rel="stylesheet" href="CSS/projects-page.css" />
+    <link rel="stylesheet" href="CSS/project-details.css" />
+    <script src="JS/theme.js"></script>
+    <script src="JS/cursor.js" defer></script>
+    <script src="JS/common.js" defer></script>
+    <script src="JS/skills.js" defer></script>
+    <script src="JS/project-details.js" defer></script>
+  </head>
+
+  <body>
+    <div class="ds-bg-grid" aria-hidden="true"></div>
+    <div class="ds-bg-stars" aria-hidden="true"></div>
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Desktop Sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <nav class="ds-sidebar" aria-label="Main Navigation">
+      <a href="index.html" class="ds-brand">
+        <span>TB.</span>
+      </a>
+
+      <div class="ds-nav">
+        <div class="ds-nav-section-label">Navigation</div>
+        <a href="#home" class="ds-nav__link is-active" aria-current="page">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Home
+        </a>
+        <a href="#about" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          About
+        </a>
+        <a href="#skills" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path>
+          </svg>
+          Skills
+        </a>
+        <a href="#projects" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          Projects
+        </a>
+        <a href="#contact" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Contact
+        </a>
+      </div>
+
+      <div class="ds-sidebar__footer">
+        <div class="ds-theme-switch" role="group" aria-label="Theme Switcher">
+          <button
+            type="button"
+            class="ds-theme-opt"
+            data-theme-opt="light"
+            onclick="toggleTheme(event)"
+            title="Toggle color theme"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="ds-theme-opt"
+            data-theme-opt="dark"
+            onclick="toggleTheme(event)"
+            title="Toggle color theme"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div style="font-size: 0.75rem; color: var(--text-faint);">
+          <div>Dumaguete City, PH</div>
+          <a href="mailto:tom.bangalando@foundationu.com" style="color: var(--primary); text-decoration: none; font-family: var(--font-mono); font-size: 0.7rem;">
+            tom.bangalando@foundationu.com
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Mobile Topbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <header class="ds-mobile-bar">
+      <a href="index.html" class="ds-brand" style="margin-bottom: 0;">
+          <span>TB.</span>
+      </a>
+      <button
+        type="button"
+        class="ds-btn ds-btn--ghost"
+        style="padding: 0.4rem 0.75rem; font-size: 0.75rem;"
+        onclick="document.getElementById('mobileNav').classList.toggle('is-open')"
+      >
+        Menu
+      </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNav" class="ds-mobile-nav">
+      <div class="ds-mobile-nav__head">
+        <span style="font-weight: 700;">Navigation</span>
+        <button
+          type="button"
+          class="ds-btn ds-btn--ghost"
+          onclick="document.getElementById('mobileNav').classList.remove('is-open')"
+        >
+          âœ•
+        </button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 1.1rem;">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div style="margin-top: auto; padding-top: 2rem;">
+        <div class="ds-theme-switch" role="group">
+          <button type="button" class="ds-theme-opt" onclick="setTheme('light', event)">Light</button>
+          <button type="button" class="ds-theme-opt" onclick="setTheme('dark', event)">Dark</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Main Canvas â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <main class="ds-main">
+      <div class="ds-container">
+
+        <!-- ============ HERO SECTION ============ -->
+        <div class="hero-layout" id="home">
+          <section class="hero-section">
+            <div class="ds-eyebrow">
+              <span class="ds-brand-dot"></span>
+              4TH YEAR BS INFORMATION TECHNOLOGY STUDENT
+            </div>
+            <h1 class="ds-title">
+              <span>Tom T.</span><span>Bangalando</span>
+            </h1>
+            <p class="ds-lede hero-section__quote">
+              Aspiring Developer UI/UX Designer
+            </p>
+            <p class="ds-lede">
+              Bachelor of Science in Information Technology student at Foundation University, College of Computer Studies at Dumaguete City. Dedicated to crafting resilient software architectures, thoughtful UX systems, and dynamic web interfaces.
+            </p>
+
+            <div class="hero-section__actions">
+              <a href="#projects" class="ds-btn ds-btn--primary">
+                View Projects
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#contact" class="ds-btn ds-btn--ghost">Contact Me</a>
+            </div>
+          </section>
+
+          <figure class="hero-portrait">
+            <span class="hero-portrait__glow" aria-hidden="true"></span>
+            <img src="img/Professional Portrait in Black Suit.png" alt="Tom T. Bangalando wearing a black suit" />
+          <aside class="hero-facts" aria-label="Areas of work">
+            <span class="hero-facts__tag hero-facts__tag--ojt"><i aria-hidden="true"></i> Open for OJT Opportunities in Dumaguete City</span>
+          </aside>
+          </figure>
+        </div>
+
+        <!-- ============ ABOUT ME ============ -->
+        <section class="home-about" id="about" aria-labelledby="home-about-title">
+          <header class="home-about__header">
+            <p class="home-about__eyebrow">MY STORY</p>
+            <h2 class="section-title" id="home-about-title">About <span>Me</span></h2>
+          </header>
+          <div class="home-about__grid">
+            <article class="about-profile-card">
+              <div class="about-profile-card__identity">
+                <img src="img/Professional Portrait in Black Suit.png" alt="Tom T. Bangalando wearing a black suit" />
+                <div><h3>Tom T. Bangalando</h3><p class="about-profile-card__role">Aspiring Developer · UI/UX Designer</p><p>BS Information Technology · Fourth Year<br />Foundation University · Dumaguete City</p></div>
+              </div>
+              <p>I’m studying Information Technology at Foundation University and enjoy exploring how web products come together. I like shaping clear interfaces, then following the work through APIs, databases, and the logic behind the screen.</p>
+              <p>I’m looking for an OJT opportunity where I can contribute to a real team, learn from its day-to-day practices, and grow by shipping useful features.</p>
+              <div class="about-profile-card__tags"><span>Interface Design</span><span>Web Applications</span><span>Dumaguete, PH</span></div>
+              <blockquote><p>“A good interface makes the next step feel obvious.”</p><cite>Tom</cite></blockquote>
+            </article>
+
+            <section class="about-work-card" aria-labelledby="how-i-work-title">
+              <p class="about-work-card__eyebrow">// MY PROJECT ROUTINE</p>
+              <h3 id="how-i-work-title">From First Sketch to Launch</h3>
+              <p class="about-work-card__status">// CURRENT FOCUS · PREPARING A CLEAN HANDOFF</p>
+              <ol class="work-steps">
+                <li class="work-step"><span class="work-step__number">01</span><span class="work-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.1 4.1"/></svg></span><div class="work-step__copy"><h4>Explore</h4><p>Learn who the feature is for and what it needs to solve.</p></div></li>
+                <li class="work-step"><span class="work-step__number">02</span><span class="work-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 17.5-.8 3.3 3.3-.8L19 7.5 16.5 5 4 17.5Z"/><path d="m14.8 6.7 2.5 2.5"/></svg></span><div class="work-step__copy"><h4>Map It Out</h4><p>Sketch the screens, data structure, and API flow.</p></div></li>
+                <li class="work-step"><span class="work-step__number">03</span><span class="work-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M14 5l-4 14"/></svg></span><div class="work-step__copy"><h4>Implement</h4><p>Build the interface and server logic in manageable pieces.</p></div></li>
+                <li class="work-step"><span class="work-step__number">04</span><span class="work-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg></span><div class="work-step__copy"><h4>Review</h4><p>Try common paths, edge cases, and permission rules.</p></div></li>
+                <li class="work-step is-current"><span class="work-step__number">05</span><span class="work-step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m21 3-7.5 18-3.2-7.3L3 10.5 21 3Z"/><path d="m10.3 13.7 5-5"/></svg></span><div class="work-step__copy"><h4>Ship</h4><p>Polish the setup notes and make the work ready to hand over.</p></div></li>
+              </ol>
+            </section>
+          </div>
+          <section class="home-education" aria-labelledby="education-history-title">
+            <header class="home-education__header"><div><p class="home-about__eyebrow">MY BACKGROUND</p><h3 id="education-history-title">My Education</h3></div><p>Each stage of school helped shape my interests and led me toward Information Technology.</p></header>
+            <ol class="home-education__list">
+              <li><span>ELEMENTARY</span><div><small>PRIMARY EDUCATION</small><h4>Puhagan Elementary School</h4></div><strong>COMPLETED</strong></li>
+              <li><span>HIGH SCHOOL</span><div><small>SECONDARY EDUCATION</small><h4>San Pedro Academy Recoletos</h4></div><strong>COMPLETED</strong></li>
+              <li><span>COLLEGE</span><div><small>BACHELOR OF SCIENCE IN INFORMATION TECHNOLOGY</small><h4>Foundation University</h4><p>Dumaguete City</p></div><strong>CURRENTLY IN MY FOURTH YEAR</strong></li>
+            </ol>
+          </section>
+        </section>
+
+        <section class="skills-page" id="skills">
+<header class="skills-page__header">
+      <p class="skills-page__eyebrow">MY TOOLKIT</p>
+      <h1>Skills <span>&amp; Technology</span></h1>
+      <p>Technologies and tools I use to design, build, and support digital products. Select any skill to see how it fits into my work.</p>
+    </header>
+    <div class="skills-layout">
+      <div class="skills-categories">
+        <section class="skill-group" aria-labelledby="skill-frontend"><h2 id="skill-frontend">Frontend Development</h2><div class="skill-nodes">
+          <button class="skill-node" data-name="HTML/CSS" data-description="Builds the semantic structure, responsive layouts, and visual styling of web interfaces.">HTML/CSS</button>
+          <button class="skill-node" data-name="JavaScript" data-description="Adds client-side behavior and interactive experiences to web applications.">JavaScript</button>
+          <button class="skill-node" data-name="jQuery" data-description="Supports concise DOM interaction and event handling in existing web projects.">jQuery</button>
+          <button class="skill-node" data-name="AJAX" data-description="Loads and sends data asynchronously so interfaces can update without a full page reload.">AJAX</button>
+        </div></section>
+        <section class="skill-group" aria-labelledby="skill-backend"><h2 id="skill-backend">Backend Development</h2><div class="skill-nodes">
+          <button class="skill-node" data-name="PHP" data-description="Server-side programming for application logic, requests, and dynamic web content.">PHP</button>
+          <button class="skill-node" data-name="CodeIgniter 4" data-description="PHP framework used to organize application features, routes, and backend modules.">CodeIgniter 4</button>
+          <button class="skill-node" data-name="Python" data-description="General-purpose programming for scripting, problem solving, and application development.">Python</button>
+          <button class="skill-node" data-name="C#" data-description="Object-oriented programming used in application and Unity development.">C#</button>
+          <button class="skill-node" data-name="Java" data-description="Object-oriented programming for structured application development.">Java</button>
+        </div></section>
+        <section class="skill-group" aria-labelledby="skill-databases"><h2 id="skill-databases">Databases</h2><div class="skill-nodes">
+          <button class="skill-node" data-name="SQL" data-description="Querying relational data with filtering, joins, aggregation, and subqueries.">SQL</button>
+          <button class="skill-node" data-name="MySQL / MySQLi" data-description="Relational database storage and PHP connectivity for web application data.">MySQL / MySQLi</button>
+        </div></section>
+        <section class="skill-group" aria-labelledby="skill-integrations"><h2 id="skill-integrations">APIs &amp; Integrations</h2><div class="skill-nodes">
+          <button class="skill-node" data-name="REST APIs" data-description="Designing and connecting HTTP endpoints for communication between application components.">REST APIs</button>
+          <button class="skill-node" data-name="Google OAuth" data-description="Third-party sign-in integration using Google's OAuth authentication flow.">Google OAuth</button>
+          <button class="skill-node" data-name="PayPal Sandbox" data-description="Testing payment workflows in PayPal's sandbox environment.">PayPal Sandbox</button>
+        </div></section>
+        <section class="skill-group" aria-labelledby="skill-tools"><h2 id="skill-tools">Development Tools</h2><div class="skill-nodes">
+          <button class="skill-node" data-name="Git &amp; GitHub" data-description="Version control and collaborative source-code workflows.">Git &amp; GitHub</button>
+          <button class="skill-node" data-name="VS Code" data-description="Code editor used for day-to-day development and project organization.">VS Code</button>
+          <button class="skill-node" data-name="XAMPP" data-description="Local development environment for PHP and MySQL applications.">XAMPP</button>
+          <button class="skill-node" data-name="Unity" data-description="Real-time development platform for interactive and game projects.">Unity</button>
+          <button class="skill-node" data-name="Figma" data-description="Interface design, prototyping, and collaboration for user experiences.">Figma</button>
+          <button class="skill-node" data-name="Blender" data-description="3D modeling and creative asset production.">Blender</button>
+          <button class="skill-node" data-name="ChatGPT" data-description="AI assistant used to support research, ideation, and development tasks.">ChatGPT</button>
+          <button class="skill-node" data-name="Gemini" data-description="AI assistant used to support exploration and productivity.">Gemini</button>
+          <button class="skill-node" data-name="Codex" data-description="AI coding assistant used to support software development workflows.">Codex</button>
+          <button class="skill-node" data-name="Antigravity" data-description="AI-assisted development environment in my current toolkit.">Antigravity</button>
+        </div></section>
+      </div>
+      <aside class="skill-detail" aria-live="polite" aria-atomic="true">
+        <span class="skill-detail__label">SELECTED SKILL</span>
+        <div class="skill-detail__orb" id="skill-detail-icon" role="img" aria-label="Database symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <h2 id="skill-detail-title">Explore the toolkit</h2>
+        <p id="skill-detail-copy">Select a skill node to see a short description of how it supports my work.</p>
+        <span class="skill-detail__hint">CHOOSE ANY NODE TO EXPLORE</span>
+      </aside>
+    </div>
+        </section>
+
+        <section class="projects-section" id="projects">
+          <div class="ds-eyebrow">Production &amp; Prototypes</div>
+          <h2 class="section-title" style="margin-bottom: 0.5rem;">
+            Featured Projects
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem;">
+            A selection of class projects, client work, and ongoing builds.
+          </p>
+
+          <div class="project-grid">
+            <!-- Project 3: SYNAPSE -->
+            <article class="project-card project-card--ongoing">
+              <div class="project-video-wrap">
+                <video class="project-video" controls playsinline preload="metadata" poster="media/synapse-cover.svg" aria-label="SYNAPSE promo video">
+                  <source src="media/synapse-promo.mp4" type="video/mp4" />
+                  Your browser does not support HTML video.
+                </video>
+              </div>
+              <div class="project-body">
+                <div class="project-card__heading">
+                  <div class="project-card__title-group">
+                    <h3 class="project-title">SYNAPSE</h3>
+                    <div class="project-tag">CodeIgniter 4 Â· MySQL Â· RBAC</div>
+                  </div>
+                  <span class="project-status"><span></span> Ongoing</span>
+                </div>
+                <p class="project-desc">
+                  Built SYNAPSE backend modules using CodeIgniter 4, PHP, and MySQL. Worked on REST APIs, authentication, database design, RBAC, audit logs, and sensitive record protection. Collaborated with DEV CORE using Git/GitHub.
+                </p>
+                <div class="project-tech-stack">
+                  <span class="tech-dot-badge" title="CodeIgniter 4">CI4</span>
+                  <span class="tech-dot-badge" title="PHP">PHP</span>
+                  <span class="tech-dot-badge" title="MySQL">SQL</span>
+                  <span class="tech-dot-badge" title="Role-Based Access Control">RBAC</span>
+                </div>
+              </div>
+            </article>
+            <!-- Project 1: One Piece Ramen & Fried Chicken -->
+            <a
+              href="https://tombangalandotinaan-droid.github.io/One-Piece-Fried-Chicken-Karrage-Website/Desktop1.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-card"
+            >
+              <div class="project-preview">
+                <div class="project-preview-mockup">
+                  <div class="project-logo-circle" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);">
+                    OP
+                  </div>
+                  <div style="font-weight: 700; color: #fff; margin-top: 0.75rem; font-size: 0.95rem;">
+                    ONE PIECE Ramen &amp; Chicken
+                  </div>
+                  <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #fdba74;">
+                    Live Activity Deployment â†—
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-tag">School Activity Â· Web Application</div>
+                <h3 class="project-title">ONE PIECE Ramen &amp; Fried Chicken</h3>
+                <p class="project-desc">
+                  Responsive restaurant website with an interactive digital menu, interactive cart icon, live opening hours, and table booking reservation interface.
+                </p>
+                <div class="project-tech-stack">
+                  <span class="tech-dot-badge" title="HTML">H</span>
+                  <span class="tech-dot-badge" title="CSS">C</span>
+                  <span class="tech-dot-badge" title="JavaScript">J</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Project 2: Lee Plaza Enhance Design -->
+            <a
+              href="https://www.figma.com/proto/df8WWwGaRl0N9TGFjC4Bld/Lee-Plaza---Tom-Bangalando?node-id=54-27&p=f&t=k63sXAp2VG6iHTCC-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=54%3A27"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-card"
+            >
+              <div class="project-preview" style="background: linear-gradient(135deg, #0033aa 0%, #001f66 100%);">
+                <div class="project-preview-mockup" style="background: rgba(0, 51, 170, 0.25);">
+                  <!-- Official Lee Plaza stylized LP monogram logo -->
+                  <div class="project-logo-circle" style="background: #0033cc; border: 2px solid #ffffff; width: 4rem; height: 4rem;">
+                    <span style="font-family: var(--font-sans); font-size: 2rem; font-weight: 900; color: #ffffff; letter-spacing: -2px;">LP</span>
+                  </div>
+                  <div style="font-weight: 700; color: #fff; margin-top: 0.75rem; font-size: 0.95rem;">
+                    Lee Plaza Prototype
+                  </div>
+                  <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #93c5fd;">
+                    Interactive Figma Prototype â†—
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-tag">UI/UX Systems Â· Commercial Redesign</div>
+                <h3 class="project-title">Lee Plaza Enhanced Design System</h3>
+                <p class="project-desc">
+                  Modernized digital storefront and customer navigation system designed for Lee Plaza Dumaguete. Includes high-fidelity prototypes, unified components, and structured interaction flows.
+                </p>
+                <div class="project-tech-stack">
+                  <span class="tech-dot-badge" title="Figma">Fg</span>
+                  <span class="tech-dot-badge" title="UI/UX">UX</span>
+                  <span class="tech-dot-badge" title="Prototype">Pr</span>
+                </div>
+              </div>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- ============ CERTIFICATIONS SECTION ============ -->
+        <section class="cert-section" id="certifications">
+          <div class="ds-eyebrow" style="background: var(--accent-light); color: var(--accent);">Verified Credentials</div>
+          <h2 class="section-title" style="margin-bottom: 0.5rem;">
+            Certifications
+          </h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem;">
+            Officially issued and skills-verified credentials on technical competencies.
+          </p>
+
+          <div class="cert-grid">
+            <!-- HackerRank SQL Basic -->
+            <a
+              href="https://www.hackerrank.com/certificates/5645f063686f"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-card"
+              style="text-decoration: none;"
+            >
+              <div class="cert-header">
+                <div class="cert-issuer-badge">
+                  <span style="background: #00ea64; color: #000; border-radius: var(--radius-sm); padding: 0.1rem 0.35rem; font-weight: 800;">H</span>
+                  <span>HackerRank Verified</span>
+                </div>
+                <span class="cert-id-tag">ID: 5645F063686F</span>
+              </div>
+              <h3 class="cert-title">SQL (Basic) Certificate</h3>
+              <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
+                Demonstrates proficiency in relational database querying, joins, aggregations, filtering, and subqueries.
+              </p>
+              <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--text-faint); font-family: var(--font-mono);">
+                <span>Earned: 22 Oct, 2026</span>
+                <span style="color: var(--primary); font-weight: 600;">View Certificate â†—</span>
+              </div>
+            </a>
+
+            <!-- HackerRank CSS Basic -->
+            <a
+              href="https://www.hackerrank.com/certificates/7e683efcf679"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-card"
+              style="text-decoration: none;"
+            >
+              <div class="cert-header">
+                <div class="cert-issuer-badge">
+                  <span style="background: #00ea64; color: #000; border-radius: var(--radius-sm); padding: 0.1rem 0.35rem; font-weight: 800;">H</span>
+                  <span>HackerRank Verified</span>
+                </div>
+                <span class="cert-id-tag">ID: 7E683EFCF679</span>
+              </div>
+              <h3 class="cert-title">CSS (Basic) Certificate</h3>
+              <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
+                Validates mastery in responsive layouts, box model dynamics, positioning, Flexbox, media queries, and design aesthetics.
+              </p>
+              <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--text-faint); font-family: var(--font-mono);">
+                <span>Earned: 22 Oct, 2026</span>
+                <span style="color: var(--primary); font-weight: 600;">View Certificate â†—</span>
+              </div>
+            </a>
+
+            <!-- Cisco Networking Academy Hardware and Upgrade Support -->
+            <div class="cert-card">
+              <div class="cert-header">
+                <div class="cert-issuer-badge">
+                  <span style="background: #049fd9; color: #fff; border-radius: var(--radius-sm); padding: 0.1rem 0.35rem; font-weight: 800;">C</span>
+                  <span>Cisco Networking Academy</span>
+                </div>
+              </div>
+              <h3 class="cert-title">Hardware and Upgrade Support (IT322B)</h3>
+              <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
+                Certificate of Completion
+              </p>
+              <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--text-faint); font-family: var(--font-mono);">
+                <span>Earned: 2026</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CONTACT CTA SECTION ============ -->
+        <section class="contact-cta" id="contact" style="background: var(--surface-card); border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: clamp(1.25rem, 5vw, 2.5rem); margin: 4rem 0;">
+          <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 36rem;">
+            <div class="ds-eyebrow" style="width: fit-content;">Ready to collaborate?</div>
+            <h2 style="font-size: 2.1rem; font-weight: 800; color: var(--ink); line-height: 1.2;">
+              Let's build something fast, usable, and worth remembering.
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Whether you need full-stack web applications, UI/UX systems design, or technical collaborations, my inbox is open.
+            </p>
+            <div class="contact-cta__actions" style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+              <a href="mailto:tom.bangalando@foundationu.com" class="ds-btn ds-btn--primary">Send me a Message</a>
+              <a href="mailto:tom.bangalando@foundationu.com" class="ds-btn ds-btn--ghost">tom.bangalando@foundationu.com</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+        <footer class="ds-footer">
+          <div class="ds-footer__bottom">
+            <span>Â© 2026 Tom T. Bangalando. All rights reserved.</span>
+            <div class="ds-footer__icons" aria-label="Contact links">
+              <a href="https://www.linkedin.com/in/tom-bangalando-89098b362/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 10H5.67v8h2.67v-8ZM7 5.8a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM18.33 13.42c0-2.4-1.28-3.52-2.98-3.52a2.58 2.58 0 0 0-2.33 1.28V10h-2.67v8h2.67v-4.1c0-1.08.2-2.12 1.54-2.12 1.32 0 1.33 1.23 1.33 2.19V18h2.67l-.23-4.58Z"/></svg>
+              </a>
+              <a href="https://www.facebook.com/tom.tina.an.bangalando" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.093 10.125 24v-8.438H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97h-1.513c-1.49 0-1.956.93-1.956 1.884v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.1 24 12.073Z"/></svg>
+              </a>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tom.bangalando%40foundationu.com&amp;authuser=tom.bangalando%40foundationu.com" target="_blank" rel="noopener noreferrer" aria-label="Compose a Gmail message to Tom Bangalando">
+                <svg class="ds-footer__email-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+              </a>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </main>
+    <button class="ds-to-top" type="button" data-to-top aria-label="Back to top" aria-hidden="true" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </body>
+</html>

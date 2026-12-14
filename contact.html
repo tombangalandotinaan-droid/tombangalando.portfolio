@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact â€” Tom T. Bangalando</title>
+    <meta
+      name="description"
+      content="Send me a message. Direct contact module with email notification forwarding, social accounts, and location details."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="CSS/tokens.css" />
+    <link rel="stylesheet" href="CSS/components.css" />
+    <script src="JS/theme.js"></script>
+    <script src="JS/cursor.js" defer></script>
+    <script src="JS/contact.js" defer></script>
+  </head>
+
+  <body>
+    <div class="ds-bg-grid" aria-hidden="true"></div>
+    <div class="ds-bg-stars" aria-hidden="true"></div>
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Desktop Sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <nav class="ds-sidebar" aria-label="Main Navigation">
+      <a href="index.html" class="ds-brand">
+        <span>Tom T Bangalando</span>
+      </a>
+
+      <div class="ds-nav">
+        <div class="ds-nav-section-label">Navigation</div>
+        <a href="index.html" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Home
+        </a>
+        <a href="index.html#about" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          About
+        </a>
+        <a href="index.html#skills" class="ds-nav__link">Skills</a>
+        <a href="index.html#projects" class="ds-nav__link">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          Projects
+        </a>
+        <a href="index.html#contact" class="ds-nav__link is-active">
+          <svg class="ds-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Contact
+        </a>
+      </div>
+
+      <div class="ds-sidebar__footer">
+        <div class="ds-theme-switch" role="group" aria-label="Theme Switcher">
+          <button type="button" class="ds-theme-opt" data-theme-opt="light" onclick="setTheme('light', event)" title="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <button type="button" class="ds-theme-opt" data-theme-opt="dark" onclick="setTheme('dark', event)" title="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div style="font-size: 0.75rem; color: var(--text-faint);">
+          <div>Dumaguete City, PH</div>
+          <a href="mailto:tom.bangalando@foundationu.com" style="color: var(--primary); text-decoration: none; font-family: var(--font-mono); font-size: 0.7rem;">
+            tom.bangalando@foundationu.com
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Mobile Topbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <header class="ds-mobile-bar">
+      <a href="index.html" class="ds-brand" style="margin-bottom: 0;">
+        <span>Tom T Bangalando</span>
+      </a>
+      <button
+        type="button"
+        class="ds-btn ds-btn--ghost"
+        style="padding: 0.4rem 0.75rem; font-size: 0.75rem;"
+        onclick="document.getElementById('mobileNav').classList.toggle('is-open')"
+      >
+        Menu
+      </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNav" class="ds-mobile-nav">
+      <div class="ds-mobile-nav__head">
+        <span style="font-weight: 700;">Navigation</span>
+        <button
+          type="button"
+          class="ds-btn ds-btn--ghost"
+          onclick="document.getElementById('mobileNav').classList.remove('is-open')"
+        >
+          âœ•
+        </button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 1.1rem;">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#contact" style="color: var(--primary); font-weight: 600;">Contact</a>
+      </div>
+      <div style="margin-top: auto; padding-top: 2rem;">
+        <div class="ds-theme-switch" role="group">
+          <button type="button" class="ds-theme-opt" onclick="setTheme('light', event)">Light</button>
+          <button type="button" class="ds-theme-opt" onclick="setTheme('dark', event)">Dark</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Main Canvas â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <main class="ds-main">
+      <div class="ds-container">
+
+        <!-- ============ CONTACT HEADER (PDF Page 11 Specification) ============ -->
+        <section style="padding: 2.5rem 0 1.5rem 0;">
+          <div class="ds-eyebrow">CONTACT</div>
+          <h1 class="ds-title">
+            Send me a<br />
+            <span style="color: var(--primary);">message</span>
+          </h1>
+          <p class="ds-lede">
+            I read every message. If a topic is confusing you, it is probably confusing someone else too â€” send it my way.
+          </p>
+
+          <div style="display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-faint); text-transform: uppercase;">
+            <span>QUESTIONS &amp; COLLABORATIONS</span>
+            <span>Â·</span>
+            <span style="color: var(--accent); font-weight: 600;">OPEN TO FREELANCE WORK</span>
+          </div>
+        </section>
+
+        <!-- ============ CONTACT FORM & INFO WRAPPER ============ -->
+        <div class="contact-wrapper">
+
+          <!-- Contact Form (Directly forwards via mailto to Tom's Gmail) -->
+          <div class="contact-form-container">
+            <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--ink); margin-bottom: 1.5rem;">
+              Send Me a Message
+            </h2>
+
+            <form id="contactForm">
+              <div class="form-group">
+                <label class="form-group-label" for="name">
+                  NAME <span style="color: var(--primary);">*</span>
+                </label>
+                <input type="text" id="name" name="name" placeholder="Your full name" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-group-label" for="email">
+                  EMAIL <span style="color: var(--primary);">*</span>
+                </label>
+                <input type="email" id="email" name="email" placeholder="you@domain.com" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-group-label" for="subject">
+                  SUBJECT <span style="color: var(--primary);">*</span>
+                </label>
+                <input type="text" id="subject" name="subject" placeholder="Project Inquiry / Opportunity" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-group-label" for="message">
+                  MESSAGE <span style="color: var(--primary);">*</span>
+                </label>
+                <textarea id="message" name="message" placeholder="Describe your project, timeline, or question..." required></textarea>
+              </div>
+
+              <button type="submit" class="ds-btn ds-btn--primary" style="width: 100%; padding: 0.85rem; font-size: 0.95rem;">
+                Send Message
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Contact Information & Socials Card (PDF Page 1 & 11) -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="info-card">
+              <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--ink);">
+                Contact Information
+              </h3>
+
+              <div class="info-row">
+                <span class="info-label">Primary Email:</span>
+                <span class="info-val">
+                  <a href="mailto:tom.bangalando@foundationu.com" style="color: inherit; text-decoration: none;">
+                    tom.bangalando@foundationu.com
+                  </a>
+                </span>
+              </div>
+
+              <div class="info-row">
+                <span class="info-label">Personal Email:</span>
+                <span class="info-val">
+                  <a href="mailto:tomtinaan@gmail.com" style="color: inherit; text-decoration: none;">
+                    tomtinaan@gmail.com
+                  </a>
+                </span>
+              </div>
+
+              <div class="info-row">
+                <span class="info-label">Location:</span>
+                <span class="info-val">Dumaguete City, Negros Oriental, Philippines</span>
+              </div>
+
+              <div class="info-row">
+                <span class="info-label">Phone:</span>
+                <span class="info-val">+63 975 787 6965</span>
+              </div>
+            </div>
+
+            <!-- Social Links (PDF Page 1 & 11) -->
+            <div class="social-links-col">
+              <a
+                href="https://www.instagram.com/tamski3e_?avpt=MXhobWQxbGh2cW1nOQ=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn"
+              >
+                Instagram
+              </a>
+
+              <a
+                href="https://www.facebook.com/tom.tina.an.bangalando"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn"
+              >
+                Facebook
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/tom-bangalando-89098b362/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn"
+              >
+                LinkedIn
+              </a>
+
+              <a
+                href="mailto:tom.bangalando@foundationu.com"
+                class="social-btn"
+              >
+                Gmail Directly
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div id="thankYouModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: 2rem; max-width: 28rem; width: 90%; text-align: center; box-shadow: var(--card-shadow-hover);">
+            <h3 style="font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem;">
+              Opening Gmail / Mail Client!
+            </h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.6;">
+              Your message has been pre-formatted for <strong>tom.bangalando@foundationu.com</strong>. Complete the send in your mail app, and Tom will receive your message directly!
+            </p>
+            <button
+              type="button"
+              class="ds-btn ds-btn--primary"
+              style="width: 100%;"
+              onclick="closeModal()"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+
+        <style>
+          .modal-overlay.is-open {
+            display: flex !important;
+          }
+        </style>
+
+        <!-- â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+        <footer class="ds-footer">
+          <div class="ds-footer__bottom">
+            <span>Â© 2026 Tom T. Bangalando. All rights reserved.</span>
+            <div class="ds-footer__icons" aria-label="Contact links">
+              <a href="https://www.linkedin.com/in/tom-bangalando-89098b362/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 10H5.67v8h2.67v-8ZM7 5.8a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM18.33 13.42c0-2.4-1.28-3.52-2.98-3.52a2.58 2.58 0 0 0-2.33 1.28V10h-2.67v8h2.67v-4.1c0-1.08.2-2.12 1.54-2.12 1.32 0 1.33 1.23 1.33 2.19V18h2.67l-.23-4.58Z"/></svg>
+              </a>
+              <a href="https://www.facebook.com/tom.tina.an.bangalando" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.093 10.125 24v-8.438H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97h-1.513c-1.49 0-1.956.93-1.956 1.884v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.1 24 12.073Z"/></svg>
+              </a>
+              <a href="mailto:tom.bangalando@foundationu.com" aria-label="Email">
+                <svg class="ds-footer__email-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+              </a>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </main>
+  </body>
+</html>

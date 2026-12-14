@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Technical skills and development toolkit of Tom T. Bangalando." />
+  <title>Skills â€” Tom T. Bangalando</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/tokens.css" />
+  <link rel="stylesheet" href="CSS/components.css" />
+  <link rel="stylesheet" href="CSS/portfolio-redesign.css" />
+  <link rel="stylesheet" href="CSS/skills-page.css" />
+  <script src="JS/theme.js"></script>
+  <script src="JS/cursor.js" defer></script>
+  <script src="JS/skills.js" defer></script>
+</head>
+<body>
+  <div class="ds-bg-grid" aria-hidden="true"></div>
+  <nav class="ds-sidebar" aria-label="Main Navigation">
+    <a href="index.html" class="ds-brand">TB.</a>
+    <div class="ds-nav">
+      <a href="index.html" class="ds-nav__link">Home</a>
+      <a href="index.html#about" class="ds-nav__link">About</a>
+      <a href="index.html#skills" class="ds-nav__link is-active" aria-current="page">Skills</a>
+      <a href="index.html#projects" class="ds-nav__link">Projects</a>
+      <a href="index.html#contact" class="ds-nav__link">Contact</a>
+    </div>
+    <div class="ds-sidebar__footer">
+      <div class="ds-theme-switch" role="group" aria-label="Theme switcher">
+        <button type="button" class="ds-theme-opt" data-theme-opt="light" onclick="toggleTheme(event)" aria-label="Toggle light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4m0-15.6-1.4 1.4M5.6 18.4l-1.4 1.4"/></svg></button>
+        <button type="button" class="ds-theme-opt" data-theme-opt="dark" onclick="toggleTheme(event)" aria-label="Toggle dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"/></svg></button>
+      </div>
+    </div>
+  </nav>
+  <header class="skills-mobile-bar"><a href="index.html" class="ds-brand">TB.</a><button class="skills-menu-toggle" type="button" aria-expanded="false" aria-controls="skills-mobile-nav">Menu</button></header>
+  <nav class="skills-mobile-nav" id="skills-mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#skills" aria-current="page">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <main class="skills-page">
+    <header class="skills-page__header">
+      <p class="skills-page__eyebrow">MY TOOLKIT</p>
+      <h1>Skills <span>&amp; Technology</span></h1>
+      <p>Technologies and tools I use to design, build, and support digital products. Select any skill to see how it fits into my work.</p>
+    </header>
+    <div class="skills-layout">
+      <div class="skills-categories">
+        <section class="skill-group" aria-labelledby="skill-frontend"><h2 id="skill-frontend">Frontend Development</h2><div class="skill-nodes">
+          <button class="skill-node" data-name="HTML/CSS" data-description="Builds the semantic structure, responsive layouts, and visual styling of web interfaces.">HTML/CSS</button>
+          <button class="skill-node" data-name="JavaScript" data-description="Adds client-side behavior and interactive experiences to web applications.">JavaScript</button>
+          <button class="skill-node" data-name="jQuery" data-description="Supports concise DOM interaction and event handling in existing web projects.">jQuery</button>
+          <button class="skill-node" data-name="AJAX" data-description="Loads and sends data asynchronously so interfaces can update without a full page reload.">AJAX</button>
+        </div></section>
+        <section class="skill-group" aria-labelledby="skill-backend"><h2 id="skill-backend">Backend Development</h2><div class="skill-nodes">
+          <button class="skill-node" data-name="PHP" data-description="Server-side programming for application logic, requests, and dynamic web content.">PHP</button>
+          <button class="skill-node" data-name="CodeIgniter 4" data-description="PHP framework used to organize application features, routes, and backend modules.">CodeIgniter 4</button>
+          <button class="skill-node" data-name="Python" data-description="General-purpose programming for scripting, problem solving, and application development.">Python</button>
+          <button class="skill-node" data-name="C#" data-description="Object-oriented programming used in application and Unity development.">C#</button>
+          <button class="skill-node" data-name="Java" data-description="Object-oriented programming for structured application development.">Java</button>
+        </div></section>
+        <section class="skill-group" aria-labelledby="skill-databases"><h2 id="skill-databases">Databases</h2><div class="skill-nodes">
+          <button class="skill-node" data-name="SQL" data-description="Querying relational data with filtering, joins, aggregation, and subqueries.">SQL</button>
+          <button class="skill-node" data-name="MySQL / MySQLi" data-description="Relational database storage and PHP connectivity for web application data.">MySQL / MySQLi</button>
+        </div></section>
+        <section class="skill-group" aria-labelledby="skill-integrations"><h2 id="skill-integrations">APIs &amp; Integrations</h2><div class="skill-nodes">
+          <button class="skill-node" data-name="REST APIs" data-description="Designing and connecting HTTP endpoints for communication between application components.">REST APIs</button>
+          <button class="skill-node" data-name="Google OAuth" data-description="Third-party sign-in integration using Google's OAuth authentication flow.">Google OAuth</button>
+          <button class="skill-node" data-name="PayPal Sandbox" data-description="Testing payment workflows in PayPal's sandbox environment.">PayPal Sandbox</button>
+        </div></section>
+        <section class="skill-group" aria-labelledby="skill-tools"><h2 id="skill-tools">Development Tools</h2><div class="skill-nodes">
+          <button class="skill-node" data-name="Git &amp; GitHub" data-description="Version control and collaborative source-code workflows.">Git &amp; GitHub</button>
+          <button class="skill-node" data-name="VS Code" data-description="Code editor used for day-to-day development and project organization.">VS Code</button>
+          <button class="skill-node" data-name="XAMPP" data-description="Local development environment for PHP and MySQL applications.">XAMPP</button>
+          <button class="skill-node" data-name="Unity" data-description="Real-time development platform for interactive and game projects.">Unity</button>
+          <button class="skill-node" data-name="Figma" data-description="Interface design, prototyping, and collaboration for user experiences.">Figma</button>
+          <button class="skill-node" data-name="Blender" data-description="3D modeling and creative asset production.">Blender</button>
+          <button class="skill-node" data-name="ChatGPT" data-description="AI assistant used to support research, ideation, and development tasks.">ChatGPT</button>
+          <button class="skill-node" data-name="Gemini" data-description="AI assistant used to support exploration and productivity.">Gemini</button>
+          <button class="skill-node" data-name="Codex" data-description="AI coding assistant used to support software development workflows.">Codex</button>
+          <button class="skill-node" data-name="Antigravity" data-description="AI-assisted development environment in my current toolkit.">Antigravity</button>
+        </div></section>
+      </div>
+      <aside class="skill-detail" aria-live="polite" aria-atomic="true">
+        <span class="skill-detail__label">SELECTED SKILL</span>
+        <div class="skill-detail__orb" id="skill-detail-icon" role="img" aria-label="Database symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <h2 id="skill-detail-title">Explore the toolkit</h2>
+        <p id="skill-detail-copy">Select a skill node to see a short description of how it supports my work.</p>
+        <span class="skill-detail__hint">CHOOSE ANY NODE TO EXPLORE</span>
+      </aside>
+    </div>
+    <footer class="skills-page__footer">Â© 2026 Tom T. Bangalando</footer>
+  </main>
+</body>
+</html>

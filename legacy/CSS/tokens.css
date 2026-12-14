@@ -1,0 +1,349 @@
+/* ============================================================================
+   TOM T. BANGALANDO — DESIGN SYSTEM
+   tokens.css · The single source of truth for the visual language.
+
+   The language is warm paper in light, deep space in dark. Both themes share
+   one structure: a neutral ink ramp, a single accent (gold in light, amber in
+   dark), hairline borders and generous spacing. Structure carries the design;
+   the accent appears only where the eye should land.
+
+   Colour tokens are stored as space-separated RGB triples ("21 25 31") so
+   they can be composited with alpha at any opacity:
+       color: rgb(var(--ink));
+       color: rgb(var(--ink) / 0.42);
+   ========================================================================== */
+
+:root {
+  /* ── Raw neutral ramp ──────────────────────────────────────────────────
+     50 → 950. Light theme runs light → dark (warm neutrals); dark theme
+     inverts the ramp (cool neutrals) so the same token always means
+     "one step away from the surface".                                     */
+  --g50: 250 248 243;
+  --g100: 245 242 235;
+  --g200: 232 228 219;
+  --g300: 213 207 196;
+  --g400: 168 161 149;
+  --g500: 122 116 106;
+  --g600: 94 89 81;
+  --g700: 71 67 61;
+  --g800: 44 42 38;
+  --g900: 27 26 24;
+  --g950: 13 16 19;
+
+  /* ── Surface & ink ───────────────────────────────────────────────────── */
+  --bg: 248 246 240;
+  --ink: 21 25 31;
+
+  /* ── Accent ─────────────────────────────────────────────────────────────
+     Light: antique gold. Dark: warm ember. Used sparingly — active states,
+     the live marker, the one thing to notice.                              */
+  --accent: 140 101 29;
+  --accent-ink: 255 255 255;
+  --accent-soft: 247 238 219;
+  --accent-strong: 184 137 45;
+
+  /* ── Extended gold ramp (light only; dark re-points it) ──────────────── */
+  --gold: 184 137 45;
+  --gold-dark: 140 101 29;
+  --gold-light: 217 187 120;
+  --gold-tint: 247 238 219;
+
+  /* ── Semantic surface layer ──────────────────────────────────────────── */
+  --surface: 255 255 255;
+  --surface-raised: var(--g50);
+  --surface-sunken: var(--g100);
+  --surface-inset: var(--g200);
+
+  /* ── Semantic border layer ───────────────────────────────────────────── */
+  --border: 228 224 216;
+  --border-strong: 213 207 196;
+  --border-hover: 184 137 45;
+
+  /* ── Semantic text layer ─────────────────────────────────────────────── */
+  --text: var(--ink);
+  --text-muted: 102 112 133;
+  --text-subtle: 122 116 106;
+  --text-faint: 168 161 149;
+
+  /* ── Status ──────────────────────────────────────────────────────────── */
+  --success: 21 148 93;
+  --success-bg: 226 246 236;
+  --success-border: 168 226 197;
+  --success-text: 12 105 65;
+
+  --warning: 180 83 9;
+  --warning-bg: 254 246 226;
+  --warning-border: 246 216 150;
+  --warning-text: 138 71 12;
+
+  --danger: 197 48 48;
+  --danger-bg: 253 240 240;
+  --danger-border: 248 178 178;
+  --danger-text: 160 30 30;
+
+  --info: 33 92 168;
+  --info-bg: 232 241 253;
+  --info-border: 176 205 245;
+  --info-text: 24 66 122;
+
+  /* ── Selection & focus ───────────────────────────────────────────────── */
+  --sel-bg: #15191f;
+  --sel-fg: #f8f6f0;
+  --focus-ring: 0 0 0 3px rgb(var(--accent) / 0.22);
+
+  /* ── Typography ──────────────────────────────────────────────────────── */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono",
+    Menlo, monospace;
+  --font-display: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  --text-9: 0.5625rem;
+  --text-10: 0.625rem;
+  --text-11: 0.6875rem;
+  --text-12: 0.75rem;
+  --text-13: 0.8125rem;
+  --text-14: 0.875rem;
+  --text-15: 0.9375rem;
+  --text-16: 1rem;
+  --text-17: 1.0625rem;
+  --text-18: 1.125rem;
+  --text-20: 1.25rem;
+  --text-22: 1.375rem;
+  --text-24: 1.5rem;
+  --text-28: 1.75rem;
+  --text-34: 2.125rem;
+  --text-42: 2.625rem;
+  --text-52: 3.25rem;
+  --text-64: 4rem;
+  --text-80: 5rem;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+  --leading-loose: 2.15;
+
+  --tracking-tight: -0.03em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.09em;
+  --tracking-widest: 0.14em;
+
+  --weight-light: 300;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ── Space — 4px base ────────────────────────────────────────────────── */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-14: 3.5rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
+
+  /* ── Radius ──────────────────────────────────────────────────────────── */
+  --r-xs: 0.125rem;
+  --r-sm: 0.25rem;
+  --r-md: 0.5rem;
+  --r-lg: 0.75rem;
+  --r-xl: 1rem;
+  --r-2xl: 1.25rem;
+  --r-3xl: 1.75rem;
+  --r-full: 9999px;
+
+  /* ── Elevation ─────────────────────────────────────────────────────────
+     Warm, wide, low-alpha. On paper the shadow reads as a lift; on space it
+     reads as a glow from the surface.                                      */
+  --shadow-xs: 0 1px 2px rgb(21 25 31 / 0.05);
+  --shadow-card: 0 3px 12px rgb(21 25 31 / 0.07);
+  --shadow-lift: 0 10px 26px -18px rgb(21 25 31 / 0.33);
+  --shadow-float: 0 40px 90px -24px rgb(21 25 31 / 0.38);
+  --shadow-glow: 0 0 0 1px rgb(var(--accent) / 0.28),
+    0 18px 50px -24px rgb(var(--accent) / 0.45);
+  --shadow-inset: inset 0 0 0 1px rgb(21 25 31 / 0.12);
+
+  /* ── Motion ───────────────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 0.15s;
+  --dur-base: 0.22s;
+  --dur-slow: 0.5s;
+  --dur-wipe: 0.56s;
+
+  /* ── Layout ───────────────────────────────────────────────────────────── */
+  --sidebar-w: 15rem;
+  --content-max: 58rem;
+  --reading-max: 46rem;
+  --gutter: 1.25rem;
+  --header-h: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+/* ============================================================================
+   EXPLICIT LIGHT SCOPE
+   Same values as :root, re-declared so a light island can exist inside a dark
+   page (the design-system previews use this). `html.dark .theme-light` is
+   listed so specificity beats the dark block below.
+   ========================================================================== */
+
+.theme-light,
+html.dark .theme-light {
+  --bg: 248 246 240;
+  --ink: 21 25 31;
+
+  --accent: 140 101 29;
+  --accent-ink: 255 255 255;
+  --accent-soft: 247 238 219;
+  --accent-strong: 184 137 45;
+
+  --gold: 184 137 45;
+  --gold-dark: 140 101 29;
+  --gold-light: 217 187 120;
+  --gold-tint: 247 238 219;
+
+  --surface: 255 255 255;
+  --surface-raised: 250 248 243;
+  --surface-sunken: 245 242 235;
+  --surface-inset: 232 228 219;
+
+  --border: 228 224 216;
+  --border-strong: 213 207 196;
+  --border-hover: 184 137 45;
+
+  --text: 21 25 31;
+  --text-muted: 102 112 133;
+  --text-subtle: 122 116 106;
+  --text-faint: 168 161 149;
+
+  --success: 21 148 93;
+  --success-bg: 226 246 236;
+  --success-border: 168 226 197;
+  --success-text: 12 105 65;
+
+  --warning: 180 83 9;
+  --warning-bg: 254 246 226;
+  --warning-border: 246 216 150;
+  --warning-text: 138 71 12;
+
+  --danger: 197 48 48;
+  --danger-bg: 253 240 240;
+  --danger-border: 248 178 178;
+  --danger-text: 160 30 30;
+
+  --info: 33 92 168;
+  --info-bg: 232 241 253;
+  --info-border: 176 205 245;
+  --info-text: 24 66 122;
+
+  --sel-bg: #15191f;
+  --sel-fg: #f8f6f0;
+  --focus-ring: 0 0 0 3px rgb(var(--accent) / 0.22);
+
+  --shadow-xs: 0 1px 2px rgb(21 25 31 / 0.05);
+  --shadow-card: 0 3px 12px rgb(21 25 31 / 0.07);
+  --shadow-lift: 0 10px 26px -18px rgb(21 25 31 / 0.33);
+  --shadow-float: 0 40px 90px -24px rgb(21 25 31 / 0.38);
+  --shadow-glow: 0 0 0 1px rgb(var(--accent) / 0.28),
+    0 18px 50px -24px rgb(var(--accent) / 0.45);
+  --shadow-inset: inset 0 0 0 1px rgb(21 25 31 / 0.12);
+
+  color-scheme: light;
+}
+
+/* ============================================================================
+   DARK THEME — deep space, warm ember.
+   The ink ramp inverts. Components never branch on theme; they only ever read
+   the semantic layer.
+   ========================================================================== */
+
+html.dark,
+.theme-dark {
+  --bg: 16 21 25;
+  --ink: 240 241 242;
+
+  --accent: 255 154 92;
+  --accent-ink: 13 16 19;
+  --accent-soft: 42 26 18;
+  --accent-strong: 255 186 140;
+
+  --gold: 255 154 92;
+  --gold-dark: 214 122 62;
+  --gold-light: 255 198 158;
+  --gold-tint: 42 26 18;
+
+  --g50: 23 28 33;
+  --g100: 29 35 41;
+  --g200: 40 47 54;
+  --g300: 56 64 72;
+  --g400: 120 131 142;
+  --g500: 152 163 174;
+  --g600: 184 192 200;
+  --g700: 206 213 220;
+  --g800: 226 231 236;
+  --g900: 240 243 246;
+  --g950: 248 250 251;
+
+  --surface: 23 28 33;
+  --surface-raised: 27 33 39;
+  --surface-sunken: 20 25 30;
+  --surface-inset: 40 47 54;
+
+  --border: 52 60 68;
+  --border-strong: 74 84 94;
+  --border-hover: 120 131 142;
+
+  --text: var(--ink);
+  --text-muted: 164 173 183;
+  --text-subtle: 152 163 174;
+  --text-faint: 120 131 142;
+
+  --success: 74 222 148;
+  --success-bg: 16 64 44;
+  --success-border: 26 92 64;
+  --success-text: 174 245 208;
+
+  --warning: 250 204 21;
+  --warning-bg: 74 50 10;
+  --warning-border: 96 66 16;
+  --warning-text: 253 235 160;
+
+  --danger: 248 113 113;
+  --danger-bg: 82 28 28;
+  --danger-border: 110 38 38;
+  --danger-text: 253 200 200;
+
+  --info: 122 172 250;
+  --info-bg: 24 46 82;
+  --info-border: 36 66 116;
+  --info-text: 196 220 253;
+
+  --sel-bg: #f0f1f2;
+  --sel-fg: #101519;
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-card: 0 3px 12px rgb(0 0 0 / 0.4);
+  --shadow-lift: 0 10px 26px -18px rgb(0 0 0 / 0.8);
+  --shadow-float: 0 40px 90px -24px rgb(0 0 0 / 0.85);
+  --shadow-glow: 0 0 0 1px rgb(var(--accent) / 0.35),
+    0 18px 60px -26px rgb(var(--accent) / 0.55);
+  --shadow-inset: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+
+  color-scheme: dark;
+}
